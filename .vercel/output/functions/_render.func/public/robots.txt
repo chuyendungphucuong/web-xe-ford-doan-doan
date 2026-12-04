@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tenmien-xeford.vn/sitemap-index.xml

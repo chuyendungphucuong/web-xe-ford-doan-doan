@@ -1,0 +1,752 @@
+import { t as __exportAll } from "./rolldown-runtime_D7D4PA-g.mjs";
+import { d as renderTemplate, f as maybeRenderHead, i as renderComponent, m as addAttribute } from "./server_3Z62SKZW.mjs";
+import { t as createComponent } from "./compiler_ChiRdgd8.mjs";
+import { t as createAstro } from "./astro-global_DQozgHVf.mjs";
+import { t as $$AdminLayout } from "./AdminLayout_D7AELzZ3.mjs";
+import { n as allVehiclesAdmin } from "./vehicles_DhqTfTUO.mjs";
+import { t as navigation_default } from "./navigation_BPrli1EE.mjs";
+//#region src/pages/admin/products/edit.astro
+var edit_exports = /* @__PURE__ */ __exportAll({
+	default: () => $$Edit,
+	file: () => $$file,
+	url: () => $$url
+});
+createAstro("https://doanfordlongan.vn");
+var $$Edit = createComponent(($$result, $$props, $$slots) => {
+	const Astro = $$result.createAstro($$props, $$slots);
+	Astro.self = $$Edit;
+	const slug = new URL(Astro.request.url).searchParams.get("slug");
+	const vehicle = (Array.isArray(allVehiclesAdmin) ? allVehiclesAdmin : []).find((v) => v.slug === slug) || null;
+	const mainMenu = Array.isArray(navigation_default?.mainMenu) ? navigation_default.mainMenu : [];
+	const dynamicCategories = [];
+	mainMenu.forEach((menu) => {
+		if (typeof menu.url === "string" && (menu.url.includes("/san-pham") || menu.url.includes("/danh-muc")) && Array.isArray(menu.children)) {
+			const parentCat = menu.url.includes("xe-cu") ? "xe-cu" : menu.url.includes("xe-khach") ? "xe-khach" : "xe-tai-chuyen-dung";
+			menu.children.forEach((child) => {
+				let subKey = "";
+				if (typeof child.url === "string") {
+					if (child.url.includes("cat=")) subKey = child.url.split("cat=")[1].split("&")[0].trim();
+					else if (child.url.startsWith("/danh-muc/")) subKey = child.url.replace("/danh-muc/", "").split("?")[0].replace(/\/$/, "").trim();
+				}
+				dynamicCategories.push({
+					title: child.title,
+					subKey: subKey || "xe-tai-chuyen-dung",
+					parentCat,
+					groupTitle: menu.title
+				});
+			});
+		}
+	});
+	const currentSubCat = vehicle?.subCategory || "";
+	const currentSubKey = vehicle?.subKey || "";
+	const isEditMode = !!vehicle;
+	const specs = vehicle?.chassisSpecs || vehicle?.chassis_specs || {
+		"Khối lượng bản thân": "",
+		"Tải trọng cho phép chở": "",
+		"Tổng tải trọng": "",
+		"Kích thước xe (D x R x C)": "",
+		"Động cơ": ""
+	};
+	const specialSpecs = vehicle?.specialSpecs || vehicle?.special_specs || {
+		"Thể tích bồn / Kích thước sàn": "",
+		"Kích thước lòng thùng / xi-téc": "",
+		"Vật liệu chế tạo": "",
+		"Trang bị nổi bật": ""
+	};
+	const images = Array.isArray(vehicle?.images) && vehicle.images.length > 0 ? vehicle.images : [];
+	const colors = Array.isArray(vehicle?.colors) ? vehicle.colors : [];
+	const faqs = Array.isArray(vehicle?.faqs) ? vehicle.faqs : [];
+	const upgradeOptions = Array.isArray(vehicle?.upgradeOptions) ? vehicle.upgradeOptions : [];
+	const rawDesc = (vehicle?.description || vehicle?.summary || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+	return renderTemplate`${renderComponent($$result, "AdminLayout", $$AdminLayout, {
+		"title": isEditMode ? "Chỉnh Sửa Thông Tin Chi Tiết Sản Phẩm" : "Thêm Mới Phiên Bản Xe Ford",
+		"activeTab": "products"
+	}, { "default": async ($$result) => renderTemplate`${maybeRenderHead($$result)}<div class="max-w-5xl mx-auto space-y-6 pb-12"><div class="flex items-center justify-between"><a href="/admin/products" class="text-sm font-bold text-blue-600 hover:underline">&larr; Quay lại danh sách kho xe</a><button type="button" id="btnSaveAll" class="bg-red-600 hover:bg-red-700 text-white font-extrabold px-8 py-3 rounded-xl shadow-lg cursor-pointer transition text-sm">💾 ${isEditMode ? "LƯU THAY ĐỔI SẢN PHẨM" : "TẠO MỚI SẢN PHẨM"}</button></div><input type="hidden" id="isEditMode"${addAttribute(isEditMode ? "true" : "false", "value")}><div id="initialDescription" class="hidden">${rawDesc}</div><!-- ========================================================================= --><!-- KHỐI TRỢ LÝ AI & NHẬP LIỆU NHANH 1-CLICK (KHÔNG CẦN COPY DÁN TỪNG MỤC) --><!-- ========================================================================= --><div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white p-6 rounded-2xl shadow-lg border border-blue-800 space-y-4"><div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-white/15 pb-3"><div><span class="bg-amber-400 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded uppercase tracking-wider">⚡ Trợ Lý Nhập Liệu Siêu Tốc</span><h2 class="text-base sm:text-lg font-extrabold mt-1">Tự Động Điền Toàn Bộ Thông Số & Bài Viết Chuẩn SEO / AI Overviews</h2></div><label class="flex items-center gap-2 text-xs bg-white/10 px-3 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" id="chkKeepCurrentPrice"${addAttribute(isEditMode, "checked")} class="accent-amber-400 w-4 h-4 rounded cursor-pointer"><span class="font-bold text-amber-300">🔒 Giữ nguyên giá hiện tại (Chống đè giá)</span></label></div><div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-sm"><!-- Cột 1: Dán Gói JSON 1-Click hoặc Thông số thô --><div class="lg:col-span-8 space-y-2"><label class="block text-xs font-bold text-blue-200">Cách 1: Dán "Mã Nhập Liệu Nhanh (JSON)" từ trợ lý AI hoặc dán văn bản thông số thô vào đây:</label><textarea id="aiQuickInput" rows="4" placeholder="Dán khối mã JSON 1-Click vào đây rồi bấm nút &quot;🚀 Tự Động Điền Toàn Bộ&quot; bên cạnh..." class="w-full p-3 rounded-xl bg-slate-800/90 border border-slate-600 text-white font-mono text-xs focus:border-amber-400 outline-none"></textarea></div><!-- Cột 2: Nút bấm thực thi --><div class="lg:col-span-4 flex flex-col justify-end gap-2.5"><button type="button" id="btnApplyQuickJson" class="w-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-black py-3 px-4 rounded-xl shadow-md transition cursor-pointer text-xs sm:text-sm flex items-center justify-center gap-2">🚀 Tự Động Điền Toàn Bộ (1-Click)</button><button type="button" id="btnGenerateFromSpecs" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 px-4 rounded-xl transition cursor-pointer text-xs flex items-center justify-center gap-1.5">✍️ Tự Dựng Bài SEO Từ Các Ô Đã Nhập</button><p id="aiQuickStatus" class="text-[11px] text-emerald-400 font-bold hidden"></p></div></div></div><!-- KHỐI 1: THÔNG TIN CHUNG & GIÁ BÁN --><div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4"><h2 class="text-base font-bold text-white bg-blue-700 p-3 rounded-xl">1. Thông Tin Chung & Giá Bán</h2><div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 text-sm"><div class="md:col-span-2"><label class="block font-bold text-slate-700 mb-1">Tên đầy đủ của xe (*):</label><input type="text" id="inputName"${addAttribute(vehicle?.name || "", "value")} placeholder="Nhập tên phiên bản xe Ford..." class="w-full p-3 border rounded-xl font-bold text-slate-900"></div><div><label class="block font-bold text-slate-700 mb-1">Mã định danh URL & Thư mục ảnh (Slug) (*):</label><input type="text" id="inputSlug"${addAttribute(vehicle?.slug || "", "value")} placeholder="vd: xe-cuu-ho-giao-thong-foton"${addAttribute(`w-full p-3 border rounded-xl font-mono text-xs ${isEditMode ? "bg-slate-100" : ""}`, "class")}${addAttribute(isEditMode, "readonly")}></div><div><div class="flex justify-between items-center mb-1"><label class="block font-bold text-slate-700">Dòng xe Ford (Đồng bộ theo Menu):</label><a href="/admin/menu" class="text-[11px] font-bold text-blue-600 hover:underline">+ Thêm loại ở Menu</a></div><select id="inputSubCategory" class="w-full p-3 border rounded-xl bg-white font-semibold text-slate-800">${dynamicCategories.map((cat) => {
+		const isSelected = currentSubKey && currentSubKey === cat.subKey || currentSubCat === cat.title;
+		return renderTemplate`<option${addAttribute(cat.title, "value")}${addAttribute(cat.subKey, "data-subkey")}${addAttribute(cat.parentCat, "data-parent")}${addAttribute(isSelected, "selected")}>[${cat.groupTitle}] ${cat.title}</option>`;
+	})}${currentSubCat && !dynamicCategories.some((c) => c.title === currentSubCat || currentSubKey && c.subKey === currentSubKey) && renderTemplate`<option${addAttribute(currentSubCat, "value")}${addAttribute(currentSubKey || "xe-tai-chuyen-dung", "data-subkey")}${addAttribute(vehicle?.category || "xe-tai-chuyen-dung", "data-parent")} selected>${currentSubCat} (Danh mục hiện tại)</option>`}</select></div><div><label class="block font-bold text-slate-700 mb-1">Hãng sản xuất (Brand):</label><input type="text" id="inputBrand"${addAttribute(vehicle?.brand || "", "value")} placeholder="vd: Foton, Isuzu, FAW, Chenglong, Hino, GAZ..." class="w-full p-3 border rounded-xl"></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:col-span-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200"><div><label class="block font-bold text-slate-700 mb-1">💰 Giá công bố / Niêm yết (VNĐ):</label><input type="number" id="inputPrice"${addAttribute(vehicle?.price ?? 0, "value")} step="1000000" class="w-full p-3 border border-red-300 bg-white rounded-xl font-extrabold text-red-600"></div><div><label class="block font-bold text-emerald-800 mb-1">🔒 Giá bán tối thiểu / Giá sàn CSBH (VNĐ - Nội bộ):</label><input type="number" id="inputMinPrice"${addAttribute(vehicle?.minPrice ?? vehicle?.price ?? 0, "value")} step="1000000" class="w-full p-3 border-2 border-emerald-400 bg-white rounded-xl font-extrabold text-emerald-700"></div></div><div class="md:col-span-2"><label class="block font-bold text-slate-700 mb-1">Chương trình khuyến mãi:</label><input type="text" id="inputPromo"${addAttribute(vehicle?.promo || "Tặng 100% Bảo hiểm Thân Vỏ & Miễn phí bảo dưỡng định kỳ 2 năm", "value")} class="w-full p-3 border rounded-xl text-red-700 font-semibold"></div><div class="md:col-span-2"><label class="block font-bold text-blue-800 mb-1">🏷️ Nhãn thông số nổi bật trên thẻ sản phẩm (Tối đa 2-3 nhãn, ngăn cách bằng dấu phẩy ","):</label><input type="text" id="inputCustomBadges"${addAttribute(Array.isArray(vehicle?.customBadges) ? vehicle.customBadges.join(", ") : vehicle?.customBadges || "", "value")} placeholder="VD: ⚖️ Tải 2.45 Tấn, 🔧 Sàn trượt 5.8m (Để trống hệ thống sẽ tự trích xuất từ thông số)" class="w-full p-3 border-2 border-blue-300 bg-blue-50/40 rounded-xl font-bold text-blue-900 mb-4 focus:bg-white focus:border-blue-600 outline-none"><label class="block font-bold text-red-700 mb-1">🎬 Link Video YouTube / YouTube Shorts Thực Tế (Tùy chọn):</label><input type="url" id="inputVideoUrl"${addAttribute(vehicle?.videoUrl || vehicle?.youtubeUrl || "", "value")} placeholder="Dán link YouTube vào đây (VD: https://www.youtube.com/watch?v=... hoặc https://youtube.com/shorts/...)" class="w-full p-3 border-2 border-red-300 bg-red-50/40 rounded-xl font-medium text-slate-900 mb-4 focus:bg-white focus:border-red-600 outline-none"><label class="block font-bold text-slate-700 mb-1">Tóm tắt ngắn chuẩn AI Overviews (Summary):</label><textarea id="inputSummary" rows="2" class="w-full p-3 border rounded-xl">${vehicle?.summary || ""}</textarea></div><div class="md:col-span-2 flex items-center gap-3 bg-blue-50 p-3.5 rounded-xl border border-blue-200"><input type="checkbox" id="chkFeatured"${addAttribute(Boolean(vehicle?.isFeatured), "checked")} class="w-5 h-5 accent-red-600 rounded cursor-pointer"><label for="chkFeatured" class="font-bold text-blue-900 cursor-pointer">🔥 Đánh dấu hiển thị sản phẩm này ở mục "Sản Phẩm Nổi Bật & Ưu Đãi Lớn" ngoài Trang Chủ</label></div></div></div><!-- KHỐI 2: THƯ VIỆN HÌNH ẢNH SẢN PHẨM --><div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4"><div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-blue-700 text-white p-3.5 rounded-xl"><div><h2 class="text-base font-bold">2. Thư Viện Hình Ảnh Sản Phẩm (Tự động Resize 1200px & Nén WebP)</h2><p class="text-[11px] text-blue-100">Ảnh tải lên sẽ tự động lưu vào folder riêng của xe và đặt tên theo chuẩn SEO.</p></div><div class="flex gap-2"><input type="file" id="fileUploadProductImages" accept="image/*" multiple class="hidden"><button type="button" id="btnTriggerUploadProduct" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold px-4 py-2 rounded-lg text-xs cursor-pointer shadow transition">📤 Tải ảnh từ máy tính (Chọn nhiều ảnh)</button><button type="button" id="btnAddImage" class="bg-white hover:bg-slate-100 text-blue-700 font-bold px-3 py-2 rounded-lg text-xs cursor-pointer transition">+ Dán link thủ công</button></div></div><p id="uploadStatusMsg" class="text-xs font-bold text-emerald-600 hidden"></p><div id="imageListContainer" class="space-y-2.5 text-sm pt-2">${images.map((img) => renderTemplate`<div class="flex items-center gap-3 bg-slate-50 p-2 rounded-xl border border-slate-200 img-row"><img${addAttribute(img, "src")} alt="Preview" class="w-16 h-12 object-cover rounded-lg border bg-white shrink-0"><input type="text"${addAttribute(img, "value")} class="img-input flex-1 p-2 border bg-white rounded-lg font-mono text-xs" placeholder="Đường dẫn hình ảnh..."><button type="button" onclick="this.closest('.img-row').remove()" class="text-red-500 hover:text-red-700 font-bold px-3 py-1 cursor-pointer text-xs">🗑️ Xóa</button></div>`)}</div></div><!-- KHỐI 3: MÔ TẢ CHI TIẾT TRỰC QUAN (HỖ TRỢ 100% BẢNG BIỂU NHƯ TRANG TIN TỨC) --><div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4"><h2 class="text-base font-bold text-white bg-blue-700 p-3 rounded-xl">3. Mô Tả Chi Tiết Sản Phẩm &amp; Bảng Phân Bổ Tải Trọng</h2><!-- THANH CÔNG CỤ SOẠN THẢO & QUẢN LÝ BẢNG TÍNH --><div class="border border-slate-300 rounded-2xl overflow-hidden shadow-sm"><div class="bg-slate-100 p-2.5 border-b border-slate-300 flex flex-wrap items-center gap-1.5"><button type="button" data-cmd="formatBlock" data-val="H2" class="tb-btn px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-extrabold text-xs hover:bg-blue-50 cursor-pointer">H2</button><button type="button" data-cmd="formatBlock" data-val="H3" class="tb-btn px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-bold text-xs hover:bg-blue-50 cursor-pointer">H3</button><button type="button" data-cmd="formatBlock" data-val="P" class="tb-btn px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs hover:bg-blue-50 cursor-pointer">Đoạn văn</button><span class="h-5 w-px bg-slate-300 mx-1"></span><button type="button" data-cmd="bold" class="tb-btn px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-black text-xs hover:bg-blue-50 cursor-pointer">B</button><button type="button" data-cmd="italic" class="tb-btn px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg italic text-xs hover:bg-blue-50 cursor-pointer">I</button><button type="button" data-cmd="underline" class="tb-btn px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg underline text-xs hover:bg-blue-50 cursor-pointer">U</button><span class="h-5 w-px bg-slate-300 mx-1"></span><button type="button" data-cmd="insertUnorderedList" class="tb-btn px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs hover:bg-blue-50 cursor-pointer">• Danh sách</button><button type="button" data-cmd="insertOrderedList" class="tb-btn px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs hover:bg-blue-50 cursor-pointer">1. Danh sách</button><button type="button" id="btnAddLink" class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs hover:bg-blue-50 cursor-pointer font-semibold text-blue-700">🔗 Chèn Link</button><button type="button" id="btnAddInlineImg" class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs hover:bg-blue-50 cursor-pointer font-semibold text-emerald-700">🖼️ Chèn Ảnh</button><input type="file" id="fileInlineImg" accept="image/*" class="hidden"></div><!-- THANH CÔNG CỤ CHUYÊN BIỆT CHO BẢNG TÍNH (TABLE TOOLS) --><div class="bg-blue-50/90 p-2.5 border-b border-blue-200 flex flex-wrap items-center gap-2 text-xs"><span class="font-extrabold text-blue-900 uppercase tracking-wider flex items-center gap-1">📊 Công cụ Bảng thông số:</span><div class="flex items-center gap-1 bg-white px-2 py-1 rounded-lg border border-blue-200"><span>Dòng:</span><input type="number" id="tblRows" value="4" min="1" max="30" class="w-11 p-1 border rounded text-center font-bold"><span>Cột:</span><input type="number" id="tblCols" value="4" min="1" max="10" class="w-11 p-1 border rounded text-center font-bold"><button type="button" id="btnInsertTable" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-2.5 py-1 rounded-md cursor-pointer transition">+ Tạo Bảng Mới</button></div><button type="button" id="btnAddRow" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 py-1.5 rounded-lg cursor-pointer transition">+ Thêm dòng dưới</button><button type="button" id="btnDelRow" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-2.5 py-1.5 rounded-lg cursor-pointer transition">- Xóa dòng đang chọn</button><button type="button" id="btnAddCol" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-2.5 py-1.5 rounded-lg cursor-pointer transition">+ Thêm cột phải</button><button type="button" id="btnDelCol" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-2.5 py-1.5 rounded-lg cursor-pointer transition">- Xóa cột đang chọn</button><button type="button" id="btnDelTable" class="bg-slate-700 hover:bg-slate-900 text-white font-bold px-2.5 py-1.5 rounded-lg cursor-pointer transition">🗑️ Xóa bảng</button></div><!-- VÙNG SOẠN THẢO TRỰC QUAN CONTENTEDITABLE (GIỮ 100% BẢNG BIỂU) --><div id="visualEditor" contenteditable="true" class="p-5 bg-white"></div></div><!-- KHỐI QUẢN LÝ MÃ HTML ĐỒNG BỘ 2 CHIỀU TỨC THÌ --><div class="bg-slate-900 text-white p-5 rounded-xl border border-slate-700 space-y-3 mt-4"><div class="flex items-center justify-between"><label class="block font-extrabold text-amber-400 text-xs uppercase tracking-wider">🛠️ Mã Nguồn HTML Mô Tả Sản Phẩm (Tự động đồng bộ 2 chiều với khung soạn thảo):</label></div><textarea id="inputRawHtml" rows="6" placeholder="Mã HTML chi tiết..." class="w-full p-3 rounded-lg bg-slate-950 border border-slate-700 text-emerald-400 font-mono text-xs outline-none focus:border-amber-400"></textarea></div></div><!-- KHỐI 4: THÔNG SỐ XE CƠ SỞ --><div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4"><h2 class="text-base font-bold text-white bg-blue-700 p-3 rounded-xl">4. Thông Số Xe Cơ Sở (Chassis - Tải trọng, Tổng tải, Kích thước xe...)</h2><div id="chassisSpecsContainer" class="space-y-3 pt-2 text-sm">${Object.entries(specs).map(([key, value]) => renderTemplate`<div class="flex gap-2 chassis-row"><input type="text"${addAttribute(key, "value")} class="spec-key p-2.5 border rounded-xl w-1/3 font-semibold" placeholder="Tên thông số"><input type="text"${addAttribute(String(value), "value")} class="spec-val p-2.5 border rounded-xl flex-1" placeholder="Giá trị"><button type="button" onclick="this.parentElement.remove()" class="text-red-500 font-bold px-3 cursor-pointer">Xóa</button></div>`)}</div><button type="button" id="btnAddChassis" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-4 py-2 rounded-xl text-xs cursor-pointer">+ Thêm thông số cơ sở</button></div><!-- KHỐI MÀU SẮC & ẢNH THEO MÀU --><div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4"><div class="flex flex-wrap items-center justify-between gap-2 bg-[#00095B] text-white p-3 rounded-xl"><h2 class="text-base font-bold">🎨 Tùy Chọn Màu Sắc &amp; Upload Ảnh Theo Màu (Tự động nén WebP 1200px)</h2><button type="button" id="btnAddColor" class="bg-white text-[#00095B] hover:bg-slate-100 font-extrabold px-3 py-1.5 rounded-lg text-xs cursor-pointer">+ Thêm màu</button></div><div id="colorsContainer" class="space-y-4 text-sm">${colors.map((c) => {
+		const cImgs = Array.isArray(c.images) && c.images.length > 0 ? c.images : c.image ? [c.image] : [];
+		return renderTemplate`<div class="color-row p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3"><div class="flex flex-wrap items-center gap-3"><input type="color"${addAttribute(c.hex || "#111827", "value")} class="color-hex w-10 h-10 rounded-lg cursor-pointer border border-slate-300 bg-white p-0.5 shrink-0" title="Chọn mã màu"><input type="text"${addAttribute(c.name || "", "value")} placeholder="Tên màu (VD: Trắng Tuyết)" class="color-name w-48 p-2 border border-slate-300 rounded-lg font-bold text-slate-800 bg-white"><label class="bg-[#0068D0] hover:bg-[#0052A3] text-white font-bold px-3.5 py-2 rounded-lg text-xs cursor-pointer shrink-0">📤 Up nhiều ảnh cho màu này<input type="file" accept="image/*" multiple class="color-file-input hidden"></label><span class="text-[11px] text-slate-500">Chọn các góc chụp theo cùng thứ tự giữa các màu</span><button type="button" class="btn-remove-color ml-auto text-red-600 hover:bg-red-50 font-bold px-2.5 py-1.5 rounded-lg text-xs cursor-pointer">Xóa màu</button></div><div class="color-gallery flex flex-wrap gap-2.5">${cImgs.map((imgUrl, i) => renderTemplate`<div class="color-img-card relative w-24 h-16 rounded-lg overflow-hidden border border-slate-300 bg-white group"><img${addAttribute(imgUrl, "src")} class="w-full h-full object-cover"><span class="absolute bottom-0.5 left-0.5 bg-black/60 text-white text-[10px] font-bold px-1.5 rounded">${i + 1}</span><input type="hidden" class="color-img-item"${addAttribute(imgUrl, "value")}><button type="button" onclick="this.closest('.color-img-card').remove()" class="absolute top-0.5 right-0.5 bg-red-600 text-white w-5 h-5 rounded-full text-xs font-bold leading-none cursor-pointer">×</button></div>`)}</div></div>`;
+	})}</div><p id="colorUploadStatus" class="text-xs font-semibold text-emerald-700 hidden"></p></div><!-- KHỐI 5: THIẾT BỊ CHUYÊN DÙNG --><div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4"><h2 class="text-base font-bold text-white bg-blue-700 p-3 rounded-xl">5. Trang Bị, Tiện Nghi & An Toàn</h2><div id="specialSpecsContainer" class="space-y-3 pt-2 text-sm">${Object.entries(specialSpecs).map(([key, value]) => renderTemplate`<div class="flex gap-2 special-row"><input type="text"${addAttribute(key, "value")} class="spec-key p-2.5 border rounded-xl w-1/3 font-semibold" placeholder="Tên thông số"><input type="text"${addAttribute(String(value), "value")} class="spec-val p-2.5 border rounded-xl flex-1" placeholder="Giá trị"><button type="button" onclick="this.parentElement.remove()" class="text-red-500 font-bold px-3 cursor-pointer">Xóa</button></div>`)}</div><button type="button" id="btnAddSpecial" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-4 py-2 rounded-xl text-xs cursor-pointer">+ Thêm thông số trang bị</button></div><!-- KHỐI 6: CÂU HỎI THƯỜNG GẶP (FAQ MANAGER) --><div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4"><div class="flex justify-between items-center bg-blue-700 text-white p-3 rounded-xl"><h2 class="text-base font-bold">6. Quản Lý Câu Hỏi Thường Gặp (FAQ Chuẩn SEO)</h2><button type="button" id="btnAddFaq" class="bg-white text-blue-700 font-bold px-3 py-1 rounded-lg text-xs cursor-pointer">+ Thêm câu hỏi FAQ</button></div><div id="faqContainer" class="space-y-4 pt-2 text-sm">${faqs.map((faq) => renderTemplate`<div class="faq-row bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2"><div class="flex justify-between items-center"><span class="text-xs font-bold text-slate-500 uppercase">Câu hỏi & Trả lời</span><button type="button" onclick="this.closest('.faq-row').remove()" class="text-red-500 font-bold text-xs cursor-pointer">🗑️ Xóa câu hỏi này</button></div><input type="text"${addAttribute(faq.question, "value")} class="faq-q w-full p-2.5 border bg-white rounded-lg font-bold text-slate-900 text-sm" placeholder="Nhập câu hỏi..."><textarea rows="2" class="faq-a w-full p-2.5 border bg-white rounded-lg text-slate-700 text-sm" placeholder="Nhập câu trả lời chi tiết...">${faq.answer}</textarea></div>`)}</div></div><!-- KHỐI 7: TÙY CHỌN NÂNG CẤP CẤU HÌNH (ẨN GIÁ NÂNG CẤP NGOÀI WEB) --><div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4"><div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 bg-emerald-700 text-white p-3.5 rounded-xl"><div><h2 class="text-base font-bold">7. Tùy Chọn Nâng Cấp Cấu Hình (Bồn Inox, Cẩu, Tời...)</h2><p class="text-[11px] text-emerald-100">Giá cộng thêm được ẩn ngoài web — khách tick chọn sẽ tự nhảy tiền trả trước 20% &amp; đổi bảng thông số.</p></div><button type="button" id="btnAddUpgradeOpt" class="bg-white text-emerald-800 font-extrabold px-3.5 py-1.5 rounded-lg text-xs cursor-pointer shrink-0">+ Thêm gói nâng cấp</button></div><div id="upgradeOptionsContainer" class="space-y-4 pt-2 text-sm">${upgradeOptions.map((opt) => renderTemplate`<div class="upgrade-row bg-emerald-50/40 p-4 rounded-xl border border-emerald-200 space-y-2.5"><div class="flex justify-between items-center"><span class="text-xs font-extrabold text-emerald-800 uppercase">Gói nâng cấp cấu hình</span><button type="button" onclick="this.closest('.upgrade-row').remove()" class="text-red-500 font-bold text-xs cursor-pointer">🗑️ Xóa gói này</button></div><div class="grid grid-cols-1 sm:grid-cols-12 gap-3"><div class="sm:col-span-8"><label class="block text-xs font-bold text-slate-700 mb-1">Tên gói nâng cấp hiển thị cho khách:</label><input type="text"${addAttribute(opt.name || "", "value")} class="upg-name w-full p-2.5 border bg-white rounded-lg font-bold text-slate-900 text-sm" placeholder="VD: Nâng cấp Bồn Inox SUS304 (Dày 3–4mm)"></div><div class="sm:col-span-4"><label class="block text-xs font-bold text-red-700 mb-1">Chi phí cộng thêm (VNĐ - Ẩn):</label><input type="number" step="1000000"${addAttribute(opt.extraPrice ?? 0, "value")} class="upg-price w-full p-2.5 border border-red-300 bg-white rounded-lg font-extrabold text-red-600 text-sm" placeholder="VD: 150000000"></div></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Thông số kỹ thuật thay đổi (Mỗi dòng 1 thông số theo dạng <code>Tên thông số: Giá trị mới</code>):</label><textarea rows="2" class="upg-specs w-full p-2.5 border bg-white rounded-lg text-slate-700 text-xs font-mono" placeholder="VD:&#10;Vật liệu đóng bồn: Inox SUS304 dày 3 - 4 mm&#10;Tải trọng chuyên chở: 19.500 kg">${Object.entries(opt.specChanges || {}).map(([k, v]) => k + ": " + v).join("\n")}</textarea></div></div>`)}</div></div></div><script>
+    const inputName = document.getElementById('inputName');
+    const inputSlug = document.getElementById('inputSlug');
+    const isEditMode = document.getElementById('isEditMode').value === 'true';
+
+    function makeSlug(str) {
+      return (str || '').toLowerCase()
+        .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')
+        .replace(/[đĐ]/g, 'd')
+        .replace(/([^0-9a-z-\\s])/g, '')
+        .trim()
+        .replace(/(\\s+)/g, '-');
+    }
+
+    if (!isEditMode && inputName) {
+      inputName.addEventListener('input', () => {
+        inputSlug.value = makeSlug(inputName.value);
+      });
+    }
+
+    function appendImageRow(url) {
+      const container = document.getElementById('imageListContainer');
+      const div = document.createElement('div');
+      div.className = 'flex items-center gap-3 bg-slate-50 p-2 rounded-xl border border-slate-200 img-row';
+      div.innerHTML = \`
+        <img src="\${url || 'https://via.placeholder.com/150'}" alt="Preview" class="w-16 h-12 object-cover rounded-lg border bg-white shrink-0" />
+        <input type="text" value="\${url}" class="img-input flex-1 p-2 border bg-white rounded-lg font-mono text-xs" placeholder="Đường dẫn hình ảnh..." />
+        <button type="button" onclick="this.closest('.img-row').remove()" class="text-red-500 hover:text-red-700 font-bold px-3 py-1 cursor-pointer text-xs">🗑️ Xóa</button>
+      \`;
+      container.appendChild(div);
+    }
+
+    const fileInputProduct = document.getElementById('fileUploadProductImages');
+    const statusMsg = document.getElementById('uploadStatusMsg');
+
+    document.getElementById('btnTriggerUploadProduct')?.addEventListener('click', () => {
+      const currentSlug = inputSlug.value.trim();
+      const currentName = inputName.value.trim();
+      if (!currentSlug && !currentName) {
+        alert('⚠️ Vui lòng nhập Tên xe trước khi tải ảnh lên để hệ thống tự động đặt tên file và tạo folder chuẩn SEO!');
+        inputName.focus();
+        return;
+      }
+      fileInputProduct.click();
+    });
+
+    fileInputProduct?.addEventListener('change', async () => {
+      const files = fileInputProduct.files;
+      if (!files || files.length === 0) return;
+
+      const currentTitle = inputName.value.trim() || 'xe-chuyen-dung';
+      const currentSlug = inputSlug.value.trim() || makeSlug(currentTitle);
+
+      statusMsg.classList.remove('hidden');
+      statusMsg.innerText = \`⏳ Đang xử lý chuẩn hóa kích thước & tải lên \${files.length} hình ảnh...\`;
+
+      let successCount = 0;
+      for (let i = 0; i < files.length; i++) {
+        const formData = new FormData();
+        formData.append('image', files[i]);
+        formData.append('title', currentTitle);
+        formData.append('slug', currentSlug);
+        formData.append('type', 'products');
+
+        try {
+          const res = await fetch('/api/upload-image', {
+            method: 'POST',
+            body: formData
+          });
+          const result = await res.json();
+          if (result.success) {
+            appendImageRow(result.url);
+            successCount++;
+          }
+        } catch (err) {
+          console.error('Lỗi tải ảnh:', err);
+        }
+      }
+
+      statusMsg.innerText = \`✅ Đã tự động nén WebP (1200px), đặt tên chuẩn SEO và tải lên thành công \${successCount}/\${files.length} ảnh vào thư mục /images/products/\${currentSlug}/\`;
+      fileInputProduct.value = '';
+    });
+
+    document.getElementById('btnAddImage')?.addEventListener('click', () => {
+      appendImageRow('');
+    });
+
+    const visualEditor = document.getElementById('visualEditor');
+    const inputRawHtml = document.getElementById('inputRawHtml');
+    let activeTableCell = null;
+
+    function setEditorHtml(html) {
+      if (visualEditor) visualEditor.innerHTML = html || '';
+      if (inputRawHtml) inputRawHtml.value = html || '';
+    }
+
+    function decodeHtml(html) {
+      const txt = document.createElement('textarea');
+      txt.innerHTML = html;
+      return txt.value;
+    }
+
+    const rawDesc = document.getElementById('initialDescription')?.innerHTML || '';
+    if (rawDesc) {
+      setEditorHtml(decodeHtml(rawDesc));
+    }
+
+    visualEditor?.addEventListener('input', () => {
+      if (inputRawHtml) inputRawHtml.value = visualEditor.innerHTML;
+    });
+
+    inputRawHtml?.addEventListener('input', () => {
+      if (visualEditor) visualEditor.innerHTML = inputRawHtml.value;
+    });
+
+    visualEditor?.addEventListener('click', (e) => {
+      const cell = e.target.closest('td, th');
+      if (cell) activeTableCell = cell;
+    });
+
+    document.querySelectorAll('.tb-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cmd = btn.getAttribute('data-cmd');
+        const val = btn.getAttribute('data-val') || null;
+        visualEditor.focus();
+        document.execCommand(cmd, false, val);
+        inputRawHtml.value = visualEditor.innerHTML;
+      });
+    });
+
+    document.getElementById('btnAddLink')?.addEventListener('click', () => {
+      const url = prompt('Nhập đường dẫn liên kết (URL):', 'https://doanfordlongan.vn/san-pham/');
+      if (url) {
+        visualEditor.focus();
+        document.execCommand('createLink', false, url);
+        inputRawHtml.value = visualEditor.innerHTML;
+      }
+    });
+
+    const fileInlineImg = document.getElementById('fileInlineImg');
+    document.getElementById('btnAddInlineImg')?.addEventListener('click', () => fileInlineImg.click());
+    fileInlineImg?.addEventListener('change', async () => {
+      const file = fileInlineImg.files[0];
+      if (!file) return;
+      const currentTitle = inputName.value.trim() || 'xe-phu-cuong';
+      const currentSlug = inputSlug.value.trim() || makeSlug(currentTitle);
+      const formData = new FormData();
+      formData.append('image', file);
+      formData.append('title', currentTitle);
+      formData.append('slug', currentSlug);
+      formData.append('type', 'products');
+      try {
+        const res = await fetch('/api/upload-image', { method: 'POST', body: formData });
+        const result = await res.json();
+        if (result.success) {
+          visualEditor.focus();
+          document.execCommand('insertImage', false, result.url);
+          inputRawHtml.value = visualEditor.innerHTML;
+        } else alert('❌ Tải ảnh lên thất bại: ' + result.message);
+      } catch (err) {
+        alert('❌ Lỗi kết nối khi tải ảnh lên!');
+      }
+    });
+
+    // CÔNG CỤ XỬ LÝ BẢNG TÍNH (TẠO BẢNG, THÊM/XÓA DÒNG CỘT)
+    document.getElementById('btnInsertTable')?.addEventListener('click', () => {
+      const rows = parseInt(document.getElementById('tblRows').value, 10) || 4;
+      const cols = parseInt(document.getElementById('tblCols').value, 10) || 4;
+      let html = '<div style="overflow-x:auto;margin:20px 0;"><table><thead><tr>';
+      for (let c = 1; c <= cols; c++) {
+        html += '<th>Tiêu đề cột ' + c + '</th>';
+      }
+      html += '</tr></thead><tbody>';
+      for (let r = 1; r <= rows; r++) {
+        html += '<tr>';
+        for (let c = 1; c <= cols; c++) {
+          html += '<td>Nội dung ô ' + r + '.' + c + '</td>';
+        }
+        html += '</tr>';
+      }
+      html += '</tbody></table></div><p><br></p>';
+      visualEditor.focus();
+      document.execCommand('insertHTML', false, html);
+      inputRawHtml.value = visualEditor.innerHTML;
+    });
+
+    document.getElementById('btnAddRow')?.addEventListener('click', () => {
+      if (!activeTableCell) return alert('⚠️ Hãy nhấp chuột vào 1 ô bất kỳ trong bảng trước!');
+      const tr = activeTableCell.closest('tr');
+      if (!tr) return;
+      const newRow = tr.cloneNode(true);
+      newRow.querySelectorAll('td, th').forEach((cell) => { cell.innerHTML = 'Nhập nội dung...'; });
+      tr.parentNode.insertBefore(newRow, tr.nextSibling);
+      inputRawHtml.value = visualEditor.innerHTML;
+    });
+
+    document.getElementById('btnDelRow')?.addEventListener('click', () => {
+      if (!activeTableCell) return alert('⚠️ Hãy nhấp chuột vào 1 ô thuộc dòng cần xóa!');
+      const tr = activeTableCell.closest('tr');
+      if (tr) {
+        tr.remove();
+        activeTableCell = null;
+        inputRawHtml.value = visualEditor.innerHTML;
+      }
+    });
+
+    document.getElementById('btnAddCol')?.addEventListener('click', () => {
+      if (!activeTableCell) return alert('⚠️ Hãy nhấp chuột vào 1 ô trong bảng trước!');
+      const table = activeTableCell.closest('table');
+      const colIndex = Array.from(activeTableCell.parentNode.children).indexOf(activeTableCell);
+      table.querySelectorAll('tr').forEach((row) => {
+        const refCell = row.children[colIndex];
+        if (refCell) {
+          const newCell = document.createElement(refCell.tagName);
+          newCell.innerHTML = refCell.tagName === 'TH' ? 'Cột mới' : 'Nội dung...';
+          refCell.parentNode.insertBefore(newCell, refCell.nextSibling);
+        }
+      });
+      inputRawHtml.value = visualEditor.innerHTML;
+    });
+
+    document.getElementById('btnDelCol')?.addEventListener('click', () => {
+      if (!activeTableCell) return alert('⚠️ Hãy nhấp chuột vào 1 ô thuộc cột cần xóa!');
+      const table = activeTableCell.closest('table');
+      const colIndex = Array.from(activeTableCell.parentNode.children).indexOf(activeTableCell);
+      table.querySelectorAll('tr').forEach((row) => {
+        if (row.children[colIndex]) row.children[colIndex].remove();
+      });
+      activeTableCell = null;
+      inputRawHtml.value = visualEditor.innerHTML;
+    });
+
+    document.getElementById('btnDelTable')?.addEventListener('click', () => {
+      if (!activeTableCell) return alert('⚠️ Hãy nhấp chuột vào bảng cần xóa!');
+      const table = activeTableCell.closest('table');
+      if (table && confirm('Bạn chắc chắn muốn xóa bảng này?')) {
+        table.remove();
+        activeTableCell = null;
+        inputRawHtml.value = visualEditor.innerHTML;
+      }
+    });
+
+    function renderSpecRows(containerId, rowClass, specsObj) {
+      const container = document.getElementById(containerId);
+      if (!container || !specsObj) return;
+      container.innerHTML = '';
+      Object.entries(specsObj).forEach(([k, v]) => {
+        const div = document.createElement('div');
+        div.className = \`flex gap-2 \${rowClass}\`;
+        div.innerHTML = \`<input type="text" value="\${k.replace(/"/g, '&quot;')}" class="spec-key p-2.5 border rounded-xl w-1/3 font-semibold" placeholder="Tên thông số" /><input type="text" value="\${String(v).replace(/"/g, '&quot;')}" class="spec-val p-2.5 border rounded-xl flex-1" placeholder="Giá trị" /><button type="button" onclick="this.parentElement.remove()" class="text-red-500 font-bold px-3 cursor-pointer">Xóa</button>\`;
+        container.appendChild(div);
+      });
+    }
+
+    function renderFaqRows(faqsList) {
+      const container = document.getElementById('faqContainer');
+      if (!container || !Array.isArray(faqsList)) return;
+      container.innerHTML = '';
+      faqsList.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'faq-row bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2';
+        div.innerHTML = \`
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold text-slate-500 uppercase">Câu hỏi & Trả lời</span>
+            <button type="button" onclick="this.closest('.faq-row').remove()" class="text-red-500 font-bold text-xs cursor-pointer">🗑️ Xóa câu hỏi này</button>
+          </div>
+          <input type="text" value="\${(item.question || '').replace(/"/g, '&quot;')}" class="faq-q w-full p-2.5 border bg-white rounded-lg font-bold text-slate-900 text-sm" placeholder="Nhập câu hỏi..." />
+          <textarea rows="2" class="faq-a w-full p-2.5 border bg-white rounded-lg text-slate-700 text-sm" placeholder="Nhập câu trả lời...">\${item.answer || ''}</textarea>
+        \`;
+        container.appendChild(div);
+      });
+    }
+
+    // =========================================================================
+    // XỬ LÝ NÚT 1: TỰ ĐỘNG ĐIỀN TOÀN BỘ TỪ GÓI JSON 1-CLICK
+    // =========================================================================
+    document.getElementById('btnApplyQuickJson')?.addEventListener('click', () => {
+      const rawText = document.getElementById('aiQuickInput').value.trim();
+      const statusEl = document.getElementById('aiQuickStatus');
+      const keepPrice = document.getElementById('chkKeepCurrentPrice').checked;
+
+      if (!rawText) {
+        alert('⚠️ Vui lòng dán gói mã JSON 1-Click vào ô trước khi bấm!');
+        return;
+      }
+
+      try {
+        // Cho phép người dùng dán cả đoạn có lẫn \`\`\`json ... \`\`\`
+        const cleanedJson = rawText.replace(/^\`\`\`json\\s*/i, '').replace(/\`\`\`\\s*$/, '').trim();
+        const data = JSON.parse(cleanedJson);
+
+        if (data.name) {
+          inputName.value = data.name;
+          if (!isEditMode) {
+            inputSlug.value = data.slug || makeSlug(data.name);
+          }
+        }
+        if (!isEditMode && data.slug) {
+          inputSlug.value = data.slug;
+        }
+        if (data.brand) {
+          document.getElementById('inputBrand').value = data.brand;
+        }
+        if (!keepPrice && data.price !== undefined) {
+          document.getElementById('inputPrice').value = data.price;
+        }
+        if (!keepPrice && data.minPrice !== undefined && document.getElementById('inputMinPrice')) {
+          document.getElementById('inputMinPrice').value = data.minPrice;
+        }
+        document.getElementById('inputPromo').value = data.promo || 'Tặng 100% Bảo hiểm Thân Vỏ & Miễn phí bảo dưỡng định kỳ 2 năm';
+
+        if (data.summary) {
+          document.getElementById('inputSummary').value = data.summary;
+        }
+        if (data.customBadges !== undefined || data.badges !== undefined) {
+          const bEl = document.getElementById('inputCustomBadges');
+          const rawBadges = data.customBadges || data.badges;
+          if (bEl) {
+            bEl.value = Array.isArray(rawBadges) ? rawBadges.join(', ') : String(rawBadges || '');
+          }
+        }
+        if (data.videoUrl !== undefined || data.youtubeUrl !== undefined) {
+          const vEl = document.getElementById('inputVideoUrl');
+          if (vEl) vEl.value = data.videoUrl || data.youtubeUrl || '';
+        }
+
+        // Chọn đúng Danh mục chuyên dùng trong dropdown
+        const selectSub = document.getElementById('inputSubCategory');
+        if (selectSub && (data.subKey || data.subCategory)) {
+          for (let i = 0; i < selectSub.options.length; i++) {
+            const opt = selectSub.options[i];
+            const optSubKey = opt.getAttribute('data-subkey');
+            if ((data.subKey && optSubKey === data.subKey) || (data.subCategory && opt.value.toLowerCase().includes(data.subCategory.toLowerCase()))) {
+              selectSub.selectedIndex = i;
+              break;
+            }
+          }
+        }
+
+        if (data.isFeatured !== undefined) {
+          document.getElementById('chkFeatured').checked = Boolean(data.isFeatured);
+        }
+
+        if (data.description || data.content) {
+          setEditorHtml(data.description || data.content);
+        }
+
+        if (data.chassisSpecs && Object.keys(data.chassisSpecs).length > 0) {
+          renderSpecRows('chassisSpecsContainer', 'chassis-row', data.chassisSpecs);
+        }
+
+        if (data.specialSpecs && Object.keys(data.specialSpecs).length > 0) {
+          renderSpecRows('specialSpecsContainer', 'special-row', data.specialSpecs);
+        }
+
+        if (Array.isArray(data.faqs) && data.faqs.length > 0) {
+          renderFaqRows(data.faqs);
+        }
+
+        if (statusEl) {
+          statusEl.classList.remove('hidden');
+          statusEl.innerText = '✅ Đã điền tự động toàn bộ thông tin, bảng thông số & bài viết SEO! Anh kiểm tra lại rồi bấm Lưu nhé.';
+        }
+      } catch (e) {
+        alert('❌ Định dạng mã JSON chưa khớp. Anh hãy copy nguyên khối mã JSON trong khung code mà trợ lý gửi nhé!');
+      }
+    });
+
+    // =========================================================================
+    // XỬ LÝ NÚT 2: TỰ DỰNG BÀI VIẾT CHUẨN SEO TỪ CÁC Ô THÔNG SỐ ĐÃ NHẬP
+    // =========================================================================
+    document.getElementById('btnGenerateFromSpecs')?.addEventListener('click', () => {
+      const name = inputName.value.trim() || 'Xe Ford Chính Hãng';
+      const brand = document.getElementById('inputBrand').value.trim() || 'Chính hãng';
+      const selectSub = document.getElementById('inputSubCategory');
+      const subCat = selectSub ? selectSub.value : 'Xe Ford';
+
+      const chassis = {};
+      document.querySelectorAll('.chassis-row').forEach(r => {
+        const k = r.querySelector('.spec-key').value.trim();
+        const v = r.querySelector('.spec-val').value.trim();
+        if (k && v) chassis[k] = v;
+      });
+
+      const special = {};
+      document.querySelectorAll('.special-row').forEach(r => {
+        const k = r.querySelector('.spec-key').value.trim();
+        const v = r.querySelector('.spec-val').value.trim();
+        if (k && v) special[k] = v;
+      });
+
+      const payloadVal = chassis['Tải trọng cho phép chở'] || chassis['Khối lượng hàng chuyên chở'] || 'tối ưu theo thiết kế';
+      const totalWeightVal = chassis['Tổng tải trọng'] || chassis['Khối lượng toàn bộ'] || 'đạt chuẩn đăng kiểm';
+      const dimVal = chassis['Kích thước xe (D x R x C)'] || chassis['Kích thước bao'] || 'tiêu chuẩn';
+      const engineVal = chassis['Động cơ'] || \`Động cơ \${brand} bền bỉ, tiết kiệm nhiên liệu\`;
+
+      document.getElementById('inputPromo').value = 'Tặng 100% Bảo hiểm Thân Vỏ & Miễn phí bảo dưỡng định kỳ 2 năm';
+      document.getElementById('inputSummary').value = \`\${name} chính hãng thuộc phân khúc \${subCat}, trang bị \${engineVal}, tải trọng cho phép chở \${payloadVal}, tổng tải trọng \${totalWeightVal}, kích thước tổng thể \${dimVal}. Hỗ trợ vay trả góp lên đến 90% tại Đoan Đoan Ford Long An.\`;
+
+      const chassisLi = Object.entries(chassis).map(([k, v]) => \`<li><strong>\${k}:</strong> \${v}</li>\`).join('');
+      const specialLi = Object.entries(special).map(([k, v]) => \`<li><strong>\${k}:</strong> \${v}</li>\`).join('');
+
+      setEditorHtml(\`
+        <h2>\${name}: Đánh Giá Chi Tiết, Thông Số Đăng Kiểm & Báo Giá Lăn Bánh</h2>
+        <p><strong>\${name}</strong> là một trong những dòng <strong>\${subCat.toLowerCase()}</strong> chủ lực được phân phối và bảo hành chính hãng tại <strong>Đoan Đoan Ford Long An</strong>. Sở hữu nền tảng khung gầm <strong>\${brand}</strong> vững chắc kết hợp hệ thống chuyên dùng đồng bộ, mẫu xe này mang lại hiệu quả khai thác kinh tế vượt trội và khả năng thu hồi vốn nhanh cho doanh nghiệp.</p>
+        <h3>1. Ưu Điểm Vượt Trội Về Khung Gầm, Động Cơ & Tải Trọng</h3>
+        <p>Xe được trang bị khối động cơ <strong>\${engineVal}</strong> cho sức kéo mạnh mẽ, vận hành bền bỉ trên cả cung đường trường lẫn địa hình công trình phức tạp. Đặc biệt, thiết kế phân bổ tải trọng tối ưu với tải trọng hàng chuyên chở <strong>\${payloadVal}</strong> và tổng tải trọng <strong>\${totalWeightVal}</strong> (kích thước tổng thể <strong>\${dimVal}</strong>), đáp ứng đầy đủ các quy chuẩn an toàn kỹ thuật hiện hành của Cục Đăng kiểm Việt Nam.</p>
+        \${chassisLi ? \`<ul>\${chassisLi}</ul>\` : ''}
+        <h3>2. Thiết Kế Hệ Thống Chuyên Dùng Đạt Chuẩn</h3>
+        <p>Phần chuyên dùng trên <strong>\${name}</strong> được tính toán kỹ lưỡng về kết cấu cơ khí và thủy lực, giúp thao tác vận hành an toàn, nhanh chóng và bền bỉ theo thời gian:</p>
+        \${specialLi ? \`<ul>\${specialLi}</ul>\` : ''}
+        <h3>3. Chính Sách Giá Bán & Hỗ Trợ Trả Góp Lên Đến 90%</h3>
+        <p>Khi đầu tư <strong>\${name}</strong> tại hệ thống Showroom <strong>Đoan Đoan Ford Long An</strong> (247C Quốc Lộ 1A, Phường Long An, Tỉnh Tây Ninh), quý khách hàng được hưởng gói ưu đãi đặc biệt: <strong>Tặng 100% Bảo hiểm Thân Vỏ</strong>, hỗ trợ vay ngân hàng từ <strong>50% đến 90% giá trị xe</strong> với lãi suất ưu đãi, cùng dịch vụ đăng ký – đăng kiểm trọn gói giao xe tận nơi toàn quốc. Liên hệ ngay Hotline/Zalo <strong>0344 600 595 (Đoan Đoan Ford Long An)</strong> để nhận bảng tính lăn bánh chi tiết.</p>
+      \`);
+
+      renderFaqRows([
+        {
+          question: \`\${name} có tải trọng cho phép chở và tổng tải trọng là bao nhiêu?\`,
+          answer: \`Theo thông số kỹ thuật thiết kế, \${name} có tải trọng cho phép chở là \${payloadVal}, tổng tải trọng toàn bộ đạt \${totalWeightVal} và kích thước tổng thể \${dimVal}.\`
+        },
+        {
+          question: \`Mua \${name} tại Đoan Đoan Ford Long An được hỗ trợ vay trả góp tối đa bao nhiêu phần trăm?\`,
+          answer: \`Đoan Đoan Ford Long An hỗ trợ khách hàng cá nhân và doanh nghiệp vay mua xe trả góp từ 50% đến 90% giá trị xe trong thời hạn 1 - 7 năm, thủ tục nhanh gọn và tặng kèm Bảo hiểm Thân Vỏ.\`
+        },
+        {
+          question: \`Chế độ bảo hành và giao xe đối với \${name} như thế nào?\`,
+          answer: \`Xe được bảo hành chính hãng tại Showroom Đoan Đoan Ford Long An và hệ thống đại lý Ford ủy quyền trên toàn quốc cùng đội ngũ cứu hộ - bảo dưỡng lưu động 24/7 trên toàn quốc.\`
+        }
+      ]);
+
+      const statusEl = document.getElementById('aiQuickStatus');
+      if (statusEl) {
+        statusEl.classList.remove('hidden');
+        statusEl.innerText = '✅ Đã tự động dựng xong Bài viết chi tiết, Summary & FAQ chuẩn SEO từ thông số!';
+      }
+    });
+
+    document.getElementById('btnAddChassis')?.addEventListener('click', () => {
+      const container = document.getElementById('chassisSpecsContainer');
+      const div = document.createElement('div');
+      div.className = 'flex gap-2 chassis-row';
+      div.innerHTML = \`<input type="text" class="spec-key p-2.5 border rounded-xl w-1/3 font-semibold" placeholder="Tên thông số" /><input type="text" class="spec-val p-2.5 border rounded-xl flex-1" placeholder="Giá trị" /><button type="button" onclick="this.parentElement.remove()" class="text-red-500 font-bold px-3 cursor-pointer">Xóa</button>\`;
+      container.appendChild(div);
+    });
+
+    document.getElementById('btnAddSpecial')?.addEventListener('click', () => {
+      const container = document.getElementById('specialSpecsContainer');
+      const div = document.createElement('div');
+      div.className = 'flex gap-2 special-row';
+      div.innerHTML = \`<input type="text" class="spec-key p-2.5 border rounded-xl w-1/3 font-semibold" placeholder="Tên thông số" /><input type="text" class="spec-val p-2.5 border rounded-xl flex-1" placeholder="Giá trị" /><button type="button" onclick="this.parentElement.remove()" class="text-red-500 font-bold px-3 cursor-pointer">Xóa</button>\`;
+      container.appendChild(div);
+    });
+
+    document.getElementById('btnAddFaq')?.addEventListener('click', () => {
+      const container = document.getElementById('faqContainer');
+      const div = document.createElement('div');
+      div.className = 'faq-row bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2';
+      div.innerHTML = \`
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-bold text-slate-500 uppercase">Câu hỏi & Trả lời mới</span>
+          <button type="button" onclick="this.closest('.faq-row').remove()" class="text-red-500 font-bold text-xs cursor-pointer">🗑️ Xóa câu hỏi này</button>
+        </div>
+        <input type="text" class="faq-q w-full p-2.5 border bg-white rounded-lg font-bold text-slate-900 text-sm" placeholder="Nhập câu hỏi..." />
+        <textarea rows="2" class="faq-a w-full p-2.5 border bg-white rounded-lg text-slate-700 text-sm" placeholder="Nhập câu trả lời..."></textarea>
+      \`;
+      container.appendChild(div);
+    });
+
+    
+    document.getElementById('btnAddUpgradeOpt')?.addEventListener('click', () => {
+      const container = document.getElementById('upgradeOptionsContainer');
+      const div = document.createElement('div');
+      div.className = 'upgrade-row bg-emerald-50/40 p-4 rounded-xl border border-emerald-200 space-y-2.5';
+      div.innerHTML = \`
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-extrabold text-emerald-800 uppercase">Gói nâng cấp cấu hình mới</span>
+          <button type="button" onclick="this.closest('.upgrade-row').remove()" class="text-red-500 font-bold text-xs cursor-pointer">🗑️ Xóa gói này</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-8">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tên gói nâng cấp hiển thị cho khách:</label>
+            <input type="text" class="upg-name w-full p-2.5 border bg-white rounded-lg font-bold text-slate-900 text-sm" placeholder="VD: Nâng cấp Bồn Inox SUS304 (Dày 3–4mm)" />
+          </div>
+          <div class="sm:col-span-4">
+            <label class="block text-xs font-bold text-red-700 mb-1">Chi phí cộng thêm (VNĐ - Ẩn):</label>
+            <input type="number" step="1000000" value="0" class="upg-price w-full p-2.5 border border-red-300 bg-white rounded-lg font-extrabold text-red-600 text-sm" placeholder="VD: 150000000" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Thông số kỹ thuật thay đổi (Mỗi dòng: <code>Tên thông số: Giá trị mới</code>):</label>
+          <textarea rows="2" class="upg-specs w-full p-2.5 border bg-white rounded-lg text-slate-700 text-xs font-mono" placeholder="Vật liệu đóng bồn: Inox SUS304 dày 3 - 4 mm"></textarea>
+        </div>
+      \`;
+      container.appendChild(div);
+    });
+
+    document.getElementById('btnSaveAll')?.addEventListener('click', async () => {
+      const slug = inputSlug.value.trim();
+      const name = inputName.value.trim();
+      const brand = document.getElementById('inputBrand').value.trim();
+      const price = document.getElementById('inputPrice').value;
+      const minPrice = document.getElementById('inputMinPrice') ? document.getElementById('inputMinPrice').value : price;
+      const promo = document.getElementById('inputPromo').value.trim();
+      const videoUrl = document.getElementById('inputVideoUrl') ? document.getElementById('inputVideoUrl').value.trim() : '';
+      const summary = document.getElementById('inputSummary').value.trim();
+      const rawCustomBadges = document.getElementById('inputCustomBadges') ? document.getElementById('inputCustomBadges').value : '';
+      const customBadges = rawCustomBadges.split(/[,|]/).map(s => s.trim()).filter(Boolean);
+      
+      const selectSub = document.getElementById('inputSubCategory');
+      const selectedOpt = selectSub.options[selectSub.selectedIndex];
+      const subCategory = selectSub.value;
+      const subKey = selectedOpt ? selectedOpt.getAttribute('data-subkey') || '' : '';
+      const category = selectedOpt ? selectedOpt.getAttribute('data-parent') || 'xe-tai-chuyen-dung' : 'xe-tai-chuyen-dung';
+
+      const isFeatured = document.getElementById('chkFeatured').checked;
+      const description = visualEditor.innerHTML;
+
+      if (!slug || !name) {
+        alert('❌ Vui lòng nhập đầy đủ Tên sản phẩm và Slug!');
+        return;
+      }
+
+      const images = Array.from(document.querySelectorAll('.img-input')).map(i => i.value).filter(v => v.trim() !== '');
+      const colors = Array.from(document.querySelectorAll(".color-row")).map(row => {
+        const imgs = Array.from(row.querySelectorAll(".color-img-item")).map(i => i.value.trim()).filter(Boolean);
+        return {
+          name: row.querySelector(".color-name")?.value?.trim() || "",
+          hex: row.querySelector(".color-hex")?.value || "#111827",
+          image: imgs[0] || "",
+          images: imgs
+        };
+      }).filter(c => c.name !== "");
+
+      const chassisSpecs = {};
+      document.querySelectorAll('.chassis-row').forEach(row => {
+        const k = row.querySelector('.spec-key').value.trim();
+        const v = row.querySelector('.spec-val').value.trim();
+        if (k) chassisSpecs[k] = v;
+      });
+
+      const specialSpecs = {};
+      document.querySelectorAll('.special-row').forEach(row => {
+        const k = row.querySelector('.spec-key').value.trim();
+        const v = row.querySelector('.spec-val').value.trim();
+        if (k) specialSpecs[k] = v;
+      });
+
+      const faqs = [];
+      document.querySelectorAll('.faq-row').forEach(row => {
+        const q = row.querySelector('.faq-q').value.trim();
+        const a = row.querySelector('.faq-a').value.trim();
+        if (q && a) {
+          faqs.push({ question: q, answer: a });
+        }
+      });
+
+      const upgradeOptions = [];
+      document.querySelectorAll('.upgrade-row').forEach(row => {
+        const upgName = row.querySelector('.upg-name')?.value?.trim() || '';
+        const upgPrice = Number(row.querySelector('.upg-price')?.value || 0);
+        const rawSpecs = row.querySelector('.upg-specs')?.value || '';
+        const specChanges = {};
+        rawSpecs.split(/\\r?\\n/).forEach(line => {
+          const idx = line.indexOf(':');
+          if (idx > 0) {
+            const k = line.slice(0, idx).trim();
+            const v = line.slice(idx + 1).trim();
+            if (k && v) specChanges[k] = v;
+          }
+        });
+        if (upgName) {
+          upgradeOptions.push({ name: upgName, extraPrice: upgPrice, specChanges });
+        }
+      });
+
+      const payload = { slug, name, customBadges, brand, price, minPrice, promo, videoUrl, summary, description, images, colors, chassisSpecs, specialSpecs, subCategory, subKey, category, isFeatured, faqs, upgradeOptions };
+
+      try {
+        const res = await fetch('/api/update-vehicle', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (result.success) {
+          alert('🎉 ' + result.message);
+          window.location.href = '/admin/products';
+        } else {
+          alert('❌ Lỗi: ' + result.message);
+        }
+      } catch (err) {
+        alert('❌ Lỗi kết nối máy chủ!');
+      }
+    });
+  
+
+  
+    // --- XỬ LÝ MÀU SẮC & UPLOAD NHIỀU ẢNH THEO MÀU ---
+    const colorsContainer = document.getElementById("colorsContainer");
+    const colorStatus = document.getElementById("colorUploadStatus");
+
+    function appendColorImgCard(galleryEl, url) {
+      const idx = galleryEl.querySelectorAll(".color-img-card").length + 1;
+      const card = document.createElement("div");
+      card.className = "color-img-card relative w-24 h-16 rounded-lg overflow-hidden border border-slate-300 bg-white group";
+      card.innerHTML = \`
+        <img src="\${url}" class="w-full h-full object-cover" />
+        <span class="absolute bottom-0.5 left-0.5 bg-black/60 text-white text-[10px] font-bold px-1.5 rounded">\${idx}</span>
+        <input type="hidden" class="color-img-item" value="\${url}" />
+        <button type="button" onclick="this.closest('.color-img-card').remove()" class="absolute top-0.5 right-0.5 bg-red-600 text-white w-5 h-5 rounded-full text-xs font-bold leading-none cursor-pointer">×</button>
+      \`;
+      galleryEl.appendChild(card);
+    }
+
+    function bindColorRowEvents(row) {
+      row.querySelector(".btn-remove-color")?.addEventListener("click", () => row.remove());
+      const fileInput = row.querySelector(".color-file-input");
+      const galleryEl = row.querySelector(".color-gallery");
+
+      fileInput?.addEventListener("change", async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        const slugVal = document.getElementById("inputSlug")?.value?.trim() || "ford";
+        const colorNameVal = row.querySelector(".color-name")?.value?.trim() || "mau";
+
+        if (colorStatus) {
+          colorStatus.classList.remove("hidden");
+          colorStatus.textContent = \`⏳ Đang nén WebP (1200px) và tải \${files.length} ảnh cho màu \${colorNameVal}...\`;
+        }
+
+        let ok = 0;
+        for (const file of files) {
+          const formData = new FormData();
+          formData.append("file", file);
+          formData.append("prefix", slugVal + "-" + colorNameVal);
+          try {
+            const res = await fetch("/api/upload-image", { method: "POST", body: formData });
+            const data = await res.json();
+            if (data.success && data.url && galleryEl) {
+              appendColorImgCard(galleryEl, data.url);
+              ok++;
+            }
+          } catch (err) {
+            console.error(err);
+          }
+        }
+        fileInput.value = "";
+        if (colorStatus) {
+          colorStatus.textContent = \`✅ Đã tải lên \${ok}/\${files.length} ảnh chuẩn WebP cho màu \${colorNameVal} (Nhớ bấm Lưu Thay Đổi ở góc trên!)\`;
+        }
+      });
+    }
+
+    document.querySelectorAll(".color-row").forEach(bindColorRowEvents);
+
+    document.getElementById("btnAddColor")?.addEventListener("click", () => {
+      const div = document.createElement("div");
+      div.className = "color-row p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3";
+      div.innerHTML = \`
+        <div class="flex flex-wrap items-center gap-3">
+          <input type="color" value="#111827" class="color-hex w-10 h-10 rounded-lg cursor-pointer border border-slate-300 bg-white p-0.5 shrink-0" title="Chọn mã màu" />
+          <input type="text" value="" placeholder="Tên màu (VD: Trắng Tuyết)" class="color-name w-48 p-2 border border-slate-300 rounded-lg font-bold text-slate-800 bg-white" />
+          <label class="bg-[#0068D0] hover:bg-[#0052A3] text-white font-bold px-3.5 py-2 rounded-lg text-xs cursor-pointer shrink-0">
+            📤 Up nhiều ảnh cho màu này
+            <input type="file" accept="image/*" multiple class="color-file-input hidden" />
+          </label>
+          <span class="text-[11px] text-slate-500">Chọn các góc chụp theo cùng thứ tự giữa các màu</span>
+          <button type="button" class="btn-remove-color ml-auto text-red-600 hover:bg-red-50 font-bold px-2.5 py-1.5 rounded-lg text-xs cursor-pointer">Xóa màu</button>
+        </div>
+        <div class="color-gallery flex flex-wrap gap-2.5"></div>
+      \`;
+      colorsContainer?.appendChild(div);
+      bindColorRowEvents(div);
+    });
+  <\/script>` })}`;
+}, "/Users/hoangvudl/web-xe-ford/src/pages/admin/products/edit.astro", void 0);
+var $$file = "/Users/hoangvudl/web-xe-ford/src/pages/admin/products/edit.astro";
+var $$url = "/admin/products/edit";
+//#endregion
+//#region \0virtual:astro:page:src/pages/admin/products/edit@_@astro
+var page = () => edit_exports;
+//#endregion
+export { page };

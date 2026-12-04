@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "ford-ranger-wildtrak-2023-luot-mau",
+    "name": "Ford Ranger Wildtrak 2.0L 4x4 2023 (Xe Mẫu)",
+    "category": "xe-da-qua-su-dung",
+    "subCategory": "Xe Đã Qua Sử Dụng",
+    "subKey": "xe-da-qua-su-dung",
+    "price": 845000000,
+    "promo": "Odo 28.000 km • Bảo hành hãng • Bao test toàn quốc",
+    "shortDesc": "Xe gia đình đi kỹ, lịch sử bảo dưỡng hãng đầy đủ, cam kết không đâm đụng, không ngập nước, hỗ trợ vay ngân hàng đến 70%.",
+    "images": [
+      "/logo.webp"
+    ],
+    "colors": [],
+    "specs": [
+      { "label": "Năm sản xuất", "value": "2023" },
+      { "label": "Số KM đã đi (Odo)", "value": "28.000 km" },
+      { "label": "Hộp số", "value": "Tự động 10 cấp" },
+      { "label": "Nhiên liệu", "value": "Dầu (Diesel)" },
+      { "label": "Cam kết", "value": "Không đâm đụng, không ngập nước, chuẩn Odo" }
+    ]
+  }
+]

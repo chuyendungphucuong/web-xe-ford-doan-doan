@@ -1,0 +1,261 @@
+import { t as __exportAll } from "./rolldown-runtime_D7D4PA-g.mjs";
+import { d as renderTemplate, f as maybeRenderHead, i as renderComponent, m as addAttribute } from "./server_3Z62SKZW.mjs";
+import { t as createComponent } from "./compiler_ChiRdgd8.mjs";
+import { t as $$AdminLayout } from "./AdminLayout_D7AELzZ3.mjs";
+import { t as navigation_default } from "./navigation_BPrli1EE.mjs";
+//#region src/pages/admin/menu.astro
+var menu_exports = /* @__PURE__ */ __exportAll({
+	default: () => $$Menu,
+	file: () => $$file,
+	url: () => $$url
+});
+var $$Menu = createComponent(($$result, $$props, $$slots) => {
+	const menuItems = Array.isArray(navigation_default?.mainMenu) ? navigation_default.mainMenu : [];
+	return renderTemplate`${renderComponent($$result, "AdminLayout", $$AdminLayout, {
+		"title": "Quản Lý Hệ Thống Điều Hướng Menu Website",
+		"activeTab": "menu"
+	}, { "default": async ($$result) => renderTemplate`${maybeRenderHead($$result)}<div class="max-w-5xl mx-auto space-y-6 pb-12"><div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4"><div><h2 class="text-lg font-bold text-slate-900">Cấu Trúc & Thứ Tự Menu Đa Cấp</h2><p class="text-xs text-slate-500 mt-1">Sử dụng nút mũi tên <strong>▲ Lên / ▼ Xuống</strong> để thay đổi vị trí của từng nhóm menu hoặc từng mục nhánh con bên trong.</p></div><button type="button" id="btnSaveMenu" class="bg-red-600 hover:bg-red-700 text-white font-extrabold px-6 py-3 rounded-xl text-sm transition shadow-md cursor-pointer shrink-0">💾 Lưu Thay Đổi Menu</button></div><!-- Danh sách menu chính --><div id="menuListContainer" class="space-y-4">${menuItems.map((item, idx) => renderTemplate`<div class="menu-group-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3"><div class="flex flex-col sm:flex-row items-center gap-2"><!-- Nút di chuyển Nhóm Menu Chính Lên / Xuống --><div class="flex items-center gap-1 shrink-0"><button type="button" class="btn-group-up bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-700 font-bold px-2.5 py-1.5 rounded-lg text-xs transition cursor-pointer" title="Di chuyển nhóm này lên">▲</button><button type="button" class="btn-group-down bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-700 font-bold px-2.5 py-1.5 rounded-lg text-xs transition cursor-pointer" title="Di chuyển nhóm này xuống">▼</button></div><span class="bg-blue-50 text-blue-800 text-xs font-bold px-3 py-1.5 rounded-lg shrink-0">Menu chính</span><input type="text"${addAttribute(item.title, "value")} class="menu-title p-2.5 border rounded-xl font-bold text-slate-800 text-sm flex-1 w-full" placeholder="Tên hiển thị..."><input type="text"${addAttribute(item.url, "value")} class="menu-url p-2.5 border rounded-xl text-slate-600 text-sm w-full sm:w-64 font-mono text-xs" placeholder="Đường dẫn URL..."><button type="button" onclick="this.closest('.menu-group-card').remove()" class="text-red-500 hover:text-red-700 text-xs font-bold p-2 cursor-pointer shrink-0">🗑️ Xóa</button></div><!-- Các mục nhánh con (Dropdown) --><div class="children-container pl-4 sm:pl-10 pt-3 border-t border-slate-100 space-y-2"><p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">↳ Các mục nhánh con trỏ xuống (Bấm ▲ / ▼ để đổi vị trí):</p><div class="sub-list space-y-2">${item.children && Array.isArray(item.children) && item.children.map((sub) => renderTemplate`<div class="flex flex-col sm:flex-row items-center gap-2 sub-row bg-slate-50 p-2 rounded-xl border border-slate-200/70"><div class="flex items-center gap-1 shrink-0"><button type="button" class="btn-sub-up bg-white hover:bg-blue-600 hover:text-white text-slate-600 border border-slate-200 font-bold px-2 py-1 rounded text-xs transition cursor-pointer" title="Đẩy mục nhánh lên">▲</button><button type="button" class="btn-sub-down bg-white hover:bg-blue-600 hover:text-white text-slate-600 border border-slate-200 font-bold px-2 py-1 rounded text-xs transition cursor-pointer" title="Đẩy mục nhánh xuống">▼</button></div><input type="text"${addAttribute(sub.title, "value")} class="sub-title p-2 border bg-white rounded-lg text-sm font-semibold text-slate-700 flex-1 w-full" placeholder="Tên mục nhánh..."><input type="text"${addAttribute(sub.url, "value")} class="sub-url p-2 border bg-white rounded-lg text-slate-500 text-xs font-mono w-full sm:w-64" placeholder="URL mục nhánh..."><button type="button" onclick="this.closest('.sub-row').remove()" class="text-red-500 hover:text-red-700 text-xs font-bold px-2 py-1 cursor-pointer">✕</button></div>`)}</div><button type="button" class="btn-add-sub text-blue-600 hover:text-blue-700 text-xs font-bold pt-1 inline-block cursor-pointer">+ Thêm mục nhánh mới</button></div></div>`)}</div><div class="text-center pt-2"><button type="button" id="btnAddGroup" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl text-sm transition shadow-sm cursor-pointer">+ Thêm Nhóm Menu Chính Mới</button></div></div><script>
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!target) return;
+
+      // 1. Đổi vị trí Mục nhánh con Lên (▲)
+      if (target.classList.contains('btn-sub-up')) {
+        const row = target.closest('.sub-row');
+        const prev = row?.previousElementSibling;
+        if (row && prev) {
+          row.parentNode.insertBefore(row, prev);
+        }
+      }
+
+      // 2. Đổi vị trí Mục nhánh con Xuống (▼)
+      if (target.classList.contains('btn-sub-down')) {
+        const row = target.closest('.sub-row');
+        const next = row?.nextElementSibling;
+        if (row && next) {
+          row.parentNode.insertBefore(next, row);
+        }
+      }
+
+      // 3. Đổi vị trí Nhóm Menu Chính Lên (▲)
+      if (target.classList.contains('btn-group-up')) {
+        const card = target.closest('.menu-group-card');
+        const prev = card?.previousElementSibling;
+        if (card && prev) {
+          card.parentNode.insertBefore(card, prev);
+        }
+      }
+
+      // 4. Đổi vị trí Nhóm Menu Chính Xuống (▼)
+      if (target.classList.contains('btn-group-down')) {
+        const card = target.closest('.menu-group-card');
+        const next = card?.nextElementSibling;
+        if (card && next) {
+          card.parentNode.insertBefore(next, card);
+        }
+      }
+
+      // 5. Thêm mục nhánh con mới
+      if (target.classList.contains('btn-add-sub')) {
+        const subList = target.closest('.menu-group-card').querySelector('.sub-list');
+        const div = document.createElement('div');
+        div.className = 'flex flex-col sm:flex-row items-center gap-2 sub-row bg-slate-50 p-2 rounded-xl border border-slate-200/70';
+        div.innerHTML = \`
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" class="btn-sub-up bg-white hover:bg-blue-600 hover:text-white text-slate-600 border border-slate-200 font-bold px-2 py-1 rounded text-xs transition cursor-pointer">▲</button>
+            <button type="button" class="btn-sub-down bg-white hover:bg-blue-600 hover:text-white text-slate-600 border border-slate-200 font-bold px-2 py-1 rounded text-xs transition cursor-pointer">▼</button>
+          </div>
+          <input type="text" value="Mục nhánh mới" class="sub-title p-2 border bg-white rounded-lg text-sm font-semibold text-slate-700 flex-1 w-full" />
+          <input type="text" value="/san-pham?cat=xe-tai-chuyen-dung" class="sub-url p-2 border bg-white rounded-lg text-slate-500 text-xs font-mono w-full sm:w-64" />
+          <button type="button" onclick="this.closest('.sub-row').remove()" class="text-red-500 hover:text-red-700 text-xs font-bold px-2 py-1 cursor-pointer">✕</button>
+        \`;
+        subList.appendChild(div);
+      }
+    });
+
+    // Thêm nhóm menu chính mới
+    document.getElementById('btnAddGroup')?.addEventListener('click', () => {
+      const container = document.getElementById('menuListContainer');
+      const div = document.createElement('div');
+      div.className = 'menu-group-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3';
+      div.innerHTML = \`
+        <div class="flex flex-col sm:flex-row items-center gap-2">
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" class="btn-group-up bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-700 font-bold px-2.5 py-1.5 rounded-lg text-xs transition cursor-pointer">▲</button>
+            <button type="button" class="btn-group-down bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-700 font-bold px-2.5 py-1.5 rounded-lg text-xs transition cursor-pointer">▼</button>
+          </div>
+          <span class="bg-blue-50 text-blue-800 text-xs font-bold px-3 py-1.5 rounded-lg shrink-0">Menu chính</span>
+          <input type="text" value="Menu Mới" class="menu-title p-2.5 border rounded-xl font-bold text-slate-800 text-sm flex-1 w-full" />
+          <input type="text" value="/san-pham" class="menu-url p-2.5 border rounded-xl text-slate-600 text-sm w-full sm:w-64 font-mono text-xs" />
+          <button type="button" onclick="this.closest('.menu-group-card').remove()" class="text-red-500 hover:text-red-700 text-xs font-bold p-2 cursor-pointer shrink-0">🗑️ Xóa</button>
+        </div>
+        <div class="children-container pl-4 sm:pl-10 pt-3 border-t border-slate-100 space-y-2">
+          <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">↳ Các mục nhánh con trỏ xuống (Bấm ▲ / ▼ để đổi vị trí):</p>
+          <div class="sub-list space-y-2"></div>
+          <button type="button" class="btn-add-sub text-blue-600 hover:text-blue-700 text-xs font-bold pt-1 inline-block cursor-pointer">+ Thêm mục nhánh mới</button>
+        </div>
+      \`;
+      container.appendChild(div);
+    });
+
+    // Lưu toàn bộ Menu qua API
+    document.getElementById('btnSaveMenu')?.addEventListener('click', async () => {
+      const groupCards = document.querySelectorAll('.menu-group-card');
+      const mainMenu = [];
+
+      groupCards.forEach(card => {
+        const title = card.querySelector('.menu-title').value.trim();
+        const url = card.querySelector('.menu-url').value.trim();
+        
+        const subRows = card.querySelectorAll('.sub-row');
+        const children = [];
+        subRows.forEach(sub => {
+          const subTitle = sub.querySelector('.sub-title').value.trim();
+          const subUrl = sub.querySelector('.sub-url').value.trim();
+          if (subTitle) {
+            children.push({ title: subTitle, url: subUrl });
+          }
+        });
+
+        if (title) {
+          const menuObj = { title, url };
+          if (children.length > 0) menuObj.children = children;
+          mainMenu.push(menuObj);
+        }
+      });
+
+      try {
+        const res = await fetch('/api/update-menu', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mainMenu })
+        });
+        const result = await res.json();
+        if (result.success) {
+          alert('🎉 ' + result.message);
+          location.reload();
+        } else {
+          alert('❌ Lỗi: ' + result.message);
+        }
+      } catch (err) {
+        alert('❌ Lỗi kết nối đến máy chủ!');
+      }
+    });
+  
+
+  // === START ADMIN YOUTUBE FIELD ===
+  function injectYouTubeAdminField() {
+    if (document.getElementById("videoUrl")) return;
+
+    // Tìm form hoặc một trong các ô chuẩn của trang sản phẩm
+    const anchorInput =
+      document.querySelector("[name=\\"promo\\"]") ||
+      document.querySelector("#promo") ||
+      document.querySelector("[name=\\"priceText\\"]") ||
+      document.querySelector("#priceText") ||
+      document.querySelector("[name=\\"summary\\"]") ||
+      document.querySelector("#summary") ||
+      document.querySelector("[name=\\"slug\\"]") ||
+      document.querySelector("#slug") ||
+      document.querySelector("[name=\\"name\\"]") ||
+      document.querySelector("#name");
+
+    if (!anchorInput) return;
+
+    // Tìm khối bao ngoài của ô input đó để chèn ngay phía sau
+    const wrapper = anchorInput.closest("div") || anchorInput.parentElement;
+    if (!wrapper || !wrapper.parentElement) return;
+
+    const videoBox = document.createElement("div");
+    videoBox.className = "col-span-1 md:col-span-2 my-3 bg-red-50/80 p-4 rounded-xl border-2 border-red-200 shadow-sm";
+    videoBox.innerHTML = \`
+      <label for="videoUrl" class="block text-sm font-bold text-red-700 mb-1.5 flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-600 text-white text-xs">▶</span>
+        🎬 Link Video YouTube / YouTube Shorts Thực Tế (Tùy chọn)
+      </label>
+      <input
+        type="url"
+        id="videoUrl"
+        name="videoUrl"
+        placeholder="Dán link YouTube vào đây (VD: https://www.youtube.com/watch?v=... hoặc https://youtube.com/shorts/...)"
+        class="w-full px-3.5 py-2.5 bg-white border border-red-300 rounded-lg text-sm text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-red-500"
+      />
+      <p class="text-xs text-slate-600 mt-1.5">
+        💡 Mẹo: Khi dán mã JSON 1-Click có trường <code>"videoUrl"</code> hoặc dán trực tiếp link YouTube vào ô này, trang sản phẩm sẽ tự động hiển thị khung phát Video HD.
+      </p>
+    \`;
+
+    wrapper.parentNode.insertBefore(videoBox, wrapper.nextSibling);
+
+    // Tự động bắt sự kiện когда người dùng dán JSON 1-Click vào bất kỳ ô textarea nào
+    const allTextareas = document.querySelectorAll("textarea");
+    allTextareas.forEach(ta => {
+      ta.addEventListener("input", () => {
+        try {
+          const val = ta.value.trim();
+          if (val.startsWith("{") && val.endsWith("}")) {
+            const parsed = JSON.parse(val);
+            if (parsed.videoUrl || parsed.youtubeUrl) {
+              const vInput = document.getElementById("videoUrl");
+              if (vInput) vInput.value = parsed.videoUrl || parsed.youtubeUrl;
+            }
+          }
+        } catch (e) {}
+      });
+    });
+
+    // Bắt sự kiện click vào nút 1-Click để tự điền videoUrl nếu có trong JSON
+    document.addEventListener("click", () => {
+      setTimeout(() => {
+        allTextareas.forEach(ta => {
+          try {
+            const val = ta.value.trim();
+            if (val.startsWith("{") && val.endsWith("}")) {
+              const parsed = JSON.parse(val);
+              const vInput = document.getElementById("videoUrl");
+              if (vInput && (parsed.videoUrl || parsed.youtubeUrl) && !vInput.value) {
+                vInput.value = parsed.videoUrl || parsed.youtubeUrl;
+              }
+            }
+          } catch (e) {}
+        });
+      }, 80);
+    });
+
+    // Can thiệp tự động vào window.fetch để đảm bảo khi bấm Lưu sản phẩm, trường videoUrl luôn được gửi kèm trong JSON payload
+    if (!window.__patchedFetchForVideo) {
+      window.__patchedFetchForVideo = true;
+      const origFetch = window.fetch;
+      window.fetch = async function(input, init) {
+        try {
+          if (init && init.method && init.method.toUpperCase() === "POST" && typeof init.body === "string") {
+            const vInput = document.getElementById("videoUrl");
+            if (vInput && init.body.trim().startsWith("{")) {
+              const bodyObj = JSON.parse(init.body);
+              bodyObj.videoUrl = vInput.value.trim();
+              init.body = JSON.stringify(bodyObj);
+            }
+          }
+        } catch (e) {}
+        return origFetch.apply(this, arguments);
+      };
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", injectYouTubeAdminField);
+  } else {
+    injectYouTubeAdminField();
+  }
+  document.addEventListener("astro:page-load", injectYouTubeAdminField);
+  // === END ADMIN YOUTUBE FIELD ===
+
+<\/script>` })}`;
+}, "/Users/hoangvudl/web-xe-ford/src/pages/admin/menu.astro", void 0);
+var $$file = "/Users/hoangvudl/web-xe-ford/src/pages/admin/menu.astro";
+var $$url = "/admin/menu";
+//#endregion
+//#region \0virtual:astro:page:src/pages/admin/menu@_@astro
+var page = () => menu_exports;
+//#endregion
+export { page };

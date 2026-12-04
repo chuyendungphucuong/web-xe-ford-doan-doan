@@ -1,0 +1,146 @@
+import { t as __exportAll } from "./rolldown-runtime_D7D4PA-g.mjs";
+import { d as renderTemplate, p as renderHead } from "./server_3Z62SKZW.mjs";
+import { t as createComponent } from "./compiler_ChiRdgd8.mjs";
+/* empty css                 */
+//#region src/pages/admin/login.astro
+var login_exports = /* @__PURE__ */ __exportAll({
+	default: () => $$Login,
+	file: () => $$file,
+	url: () => $$url
+});
+var $$Login = createComponent(($$result, $$props, $$slots) => {
+	return renderTemplate`<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Đăng Nhập Quản Trị | Đoan Đoan Ford Long An</title><script src="https://cdn.tailwindcss.com"><\/script>${renderHead($$result)}</head><body class="bg-slate-900 min-h-screen flex items-center justify-center p-4 font-sans antialiased"><div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full space-y-6 border border-slate-200"><div class="text-center space-y-2"><div class="inline-block bg-blue-900 text-white font-black text-xl px-4 py-2 rounded-xl">ĐOAN ĐOAN FORD <span class="text-red-500">AUTO</span></div><h1 class="text-2xl font-extrabold text-slate-900 pt-2">Hệ Thống Quản Trị</h1><p class="text-xs text-slate-500">Nhập mật khẩu quản lý chung để truy cập Dashboard</p></div><form id="loginForm" class="space-y-4"><div><label class="block text-xs font-bold uppercase text-slate-700 mb-2">Mật khẩu quản trị:</label><input type="password" id="inputPassword" placeholder="Gọi 0344 600 595 để nhận mật khẩu đăng nhập" class="w-full p-3.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-600 outline-none" required></div><p id="lblError" class="text-xs text-red-600 font-bold hidden">❌ Mật khẩu không chính xác! Vui lòng thử lại.</p><button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-red-600/20 cursor-pointer text-sm">Đăng Nhập Hệ Thống</button></form><div class="text-center border-t pt-4"><a href="/" class="text-xs text-slate-500 hover:text-blue-600 font-semibold">&larr; Quay về trang chủ Website</a></div></div><script>
+    if (!localStorage.getItem('pc_admin_pass')) {
+      localStorage.setItem('pc_admin_pass', 'doanford@2026');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inputPass = document.getElementById('inputPassword').value;
+      const savedPass = localStorage.getItem('pc_admin_pass') || 'doanford@2026';
+
+      if (inputPass === savedPass) {
+        localStorage.setItem('pc_admin_auth', 'true');
+        window.location.href = '/admin/products';
+      } else {
+        document.getElementById('lblError').classList.remove('hidden');
+      }
+    });
+  
+
+  // === START ADMIN YOUTUBE FIELD ===
+  function injectYouTubeAdminField() {
+    if (document.getElementById("videoUrl")) return;
+
+    // Tìm form hoặc một trong các ô chuẩn của trang sản phẩm
+    const anchorInput =
+      document.querySelector("[name=\\"promo\\"]") ||
+      document.querySelector("#promo") ||
+      document.querySelector("[name=\\"priceText\\"]") ||
+      document.querySelector("#priceText") ||
+      document.querySelector("[name=\\"summary\\"]") ||
+      document.querySelector("#summary") ||
+      document.querySelector("[name=\\"slug\\"]") ||
+      document.querySelector("#slug") ||
+      document.querySelector("[name=\\"name\\"]") ||
+      document.querySelector("#name");
+
+    if (!anchorInput) return;
+
+    // Tìm khối bao ngoài của ô input đó để chèn ngay phía sau
+    const wrapper = anchorInput.closest("div") || anchorInput.parentElement;
+    if (!wrapper || !wrapper.parentElement) return;
+
+    const videoBox = document.createElement("div");
+    videoBox.className = "col-span-1 md:col-span-2 my-3 bg-red-50/80 p-4 rounded-xl border-2 border-red-200 shadow-sm";
+    videoBox.innerHTML = \`
+      <label for="videoUrl" class="block text-sm font-bold text-red-700 mb-1.5 flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-600 text-white text-xs">▶</span>
+        🎬 Link Video YouTube / YouTube Shorts Thực Tế (Tùy chọn)
+      </label>
+      <input
+        type="url"
+        id="videoUrl"
+        name="videoUrl"
+        placeholder="Dán link YouTube vào đây (VD: https://www.youtube.com/watch?v=... hoặc https://youtube.com/shorts/...)"
+        class="w-full px-3.5 py-2.5 bg-white border border-red-300 rounded-lg text-sm text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-red-500"
+      />
+      <p class="text-xs text-slate-600 mt-1.5">
+        💡 Mẹo: Khi dán mã JSON 1-Click có trường <code>"videoUrl"</code> hoặc dán trực tiếp link YouTube vào ô này, trang sản phẩm sẽ tự động hiển thị khung phát Video HD.
+      </p>
+    \`;
+
+    wrapper.parentNode.insertBefore(videoBox, wrapper.nextSibling);
+
+    // Tự động bắt sự kiện когда người dùng dán JSON 1-Click vào bất kỳ ô textarea nào
+    const allTextareas = document.querySelectorAll("textarea");
+    allTextareas.forEach(ta => {
+      ta.addEventListener("input", () => {
+        try {
+          const val = ta.value.trim();
+          if (val.startsWith("{") && val.endsWith("}")) {
+            const parsed = JSON.parse(val);
+            if (parsed.videoUrl || parsed.youtubeUrl) {
+              const vInput = document.getElementById("videoUrl");
+              if (vInput) vInput.value = parsed.videoUrl || parsed.youtubeUrl;
+            }
+          }
+        } catch (e) {}
+      });
+    });
+
+    // Bắt sự kiện click vào nút 1-Click để tự điền videoUrl nếu có trong JSON
+    document.addEventListener("click", () => {
+      setTimeout(() => {
+        allTextareas.forEach(ta => {
+          try {
+            const val = ta.value.trim();
+            if (val.startsWith("{") && val.endsWith("}")) {
+              const parsed = JSON.parse(val);
+              const vInput = document.getElementById("videoUrl");
+              if (vInput && (parsed.videoUrl || parsed.youtubeUrl) && !vInput.value) {
+                vInput.value = parsed.videoUrl || parsed.youtubeUrl;
+              }
+            }
+          } catch (e) {}
+        });
+      }, 80);
+    });
+
+    // Can thiệp tự động vào window.fetch để đảm bảo khi bấm Lưu sản phẩm, trường videoUrl luôn được gửi kèm trong JSON payload
+    if (!window.__patchedFetchForVideo) {
+      window.__patchedFetchForVideo = true;
+      const origFetch = window.fetch;
+      window.fetch = async function(input, init) {
+        try {
+          if (init && init.method && init.method.toUpperCase() === "POST" && typeof init.body === "string") {
+            const vInput = document.getElementById("videoUrl");
+            if (vInput && init.body.trim().startsWith("{")) {
+              const bodyObj = JSON.parse(init.body);
+              bodyObj.videoUrl = vInput.value.trim();
+              init.body = JSON.stringify(bodyObj);
+            }
+          }
+        } catch (e) {}
+        return origFetch.apply(this, arguments);
+      };
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", injectYouTubeAdminField);
+  } else {
+    injectYouTubeAdminField();
+  }
+  document.addEventListener("astro:page-load", injectYouTubeAdminField);
+  // === END ADMIN YOUTUBE FIELD ===
+
+<\/script></body></html>`;
+}, "/Users/hoangvudl/web-xe-ford/src/pages/admin/login.astro", void 0);
+var $$file = "/Users/hoangvudl/web-xe-ford/src/pages/admin/login.astro";
+var $$url = "/admin/login";
+//#endregion
+//#region \0virtual:astro:page:src/pages/admin/login@_@astro
+var page = () => login_exports;
+//#endregion
+export { page };

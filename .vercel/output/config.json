@@ -1,0 +1,167 @@
+{
+	"version": 3,
+	"routes": [
+		{
+			"src": "^/_astro(?:/(.*))$",
+			"headers": {
+				"cache-control": "public, max-age=31536000, immutable"
+			},
+			"continue": true
+		},
+		{
+			"handle": "filesystem"
+		},
+		{
+			"src": "^/_server-islands/([^/]+?)/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/_image/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/admin/lan-banh/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/admin/login/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/admin/menu/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/admin/posts/edit/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/admin/posts/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/admin/products/edit/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/admin/products/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/admin/settings/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/admin/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/api/cms/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/api/delete-post/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/api/delete-vehicle/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/api/get-data/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/api/login/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/api/save-vehicles/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/api/toggle-visibility/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/api/update-financial/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/api/update-menu/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/api/update-post/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/api/update-vehicle/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/api/upload/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/api/upload-image/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/cam-on/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/chinh-sach-bao-mat/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/danh-muc/([^/]+?)/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/lien-he/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/san-pham/([^/]+?)/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/san-pham/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/sitemap\\.xml$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/tin-tuc/([^/]+?)/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/tin-tuc/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/tinh-lan-banh/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/xe-da-qua-su-dung/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/404/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/.*$",
+			"dest": "_render"
+		}
+	]
+}
