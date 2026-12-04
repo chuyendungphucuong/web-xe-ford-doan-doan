@@ -16,7 +16,7 @@ const fordLineup = [
     segment: "Bán tải (Pickup)",
     group: "pickup",
     tagline: "Vua bán tải mạnh mẽ với động cơ 2.0L Turbo & 3.0L V6, hộp số tự động 10 cấp.",
-    fallbackPrice: 0,
+    fallbackPrice: 726000000,
     badge: "Vua bán tải",
     image: "/images/ford-ranger.jpg"
   },
@@ -26,7 +26,7 @@ const fordLineup = [
     segment: "Siêu bán tải hiệu năng cao",
     group: "pickup",
     tagline: "Động cơ 3.0L V6 Twin-Turbo 397 PS, treo FOX Live Valve 2.5 inch, 10 loa B&O.",
-    fallbackPrice: 0,
+    fallbackPrice: 1448000000,
     badge: "3.0L V6 EcoBoost",
     image: "/images/ford-ranger-raptor.jpg"
   },
@@ -36,7 +36,7 @@ const fordLineup = [
     segment: "SUV 7 chỗ",
     group: "suv",
     tagline: "SUV 7 chỗ đậm chất Mỹ, từ bản Active, Sport đến Platinum+ 2.3L EcoBoost.",
-    fallbackPrice: 0,
+    fallbackPrice: 1129000000,
     badge: "SUV 7 chỗ",
     image: "/images/ford-everest.jpg"
   },
@@ -46,7 +46,7 @@ const fordLineup = [
     segment: "SUV 5 chỗ",
     group: "suv",
     tagline: "Thiết kế hiện đại, nội thất rộng rãi hàng đầu cùng cửa sổ trời toàn cảnh.",
-    fallbackPrice: 0,
+    fallbackPrice: 739000000,
     badge: "SUV Đô thị",
     image: "/images/ford-territory.jpg"
   },
@@ -56,7 +56,7 @@ const fordLineup = [
     segment: "Thương mại 16–18 chỗ",
     group: "commercial",
     tagline: "Giải pháp vận chuyển hành khách tối ưu với bản 16 chỗ và 18 chỗ hoàn toàn mới.",
-    fallbackPrice: 0,
+    fallbackPrice: 907000000,
     badge: "Xe thương mại",
     image: "/images/ford-transit.jpg"
   },
@@ -208,7 +208,7 @@ const featuredVehicles = allVehicles.slice(0, 8);
                 src={car.coverImage}
                 alt={car.name}
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                class="w-full h-full object-contain p-2 hover:scale-105 transition duration-500"
               />
               <div class="hidden w-full h-full items-center justify-center flex-col bg-gradient-to-br from-slate-100 to-slate-200 text-[#00095B] p-6 text-center">
                 <span class="bg-[#00095B] text-white font-black italic px-4 py-1 rounded-full text-sm mb-2">Ford</span>
@@ -260,35 +260,28 @@ const featuredVehicles = allVehicles.slice(0, 8);
 
     <!-- 4. DANH SÁCH PHIÊN BẢN CỤ THỂ (TỰ HIỆN KHI ĐÃ NHẬP XE VÀO JSON) -->
     {featuredVehicles.length > 0 && (
-      <section class="bg-slate-50 border-y border-slate-200 py-16">
-        <div class="container mx-auto px-4 max-w-[1400px]">
-          <div class="flex items-end justify-between mb-8">
-            <div>
-              <p class="text-xs font-extrabold uppercase tracking-widest text-[#0068D0] mb-1">Kho Xe Sẵn Giao</p>
-              <h2 class="text-2xl sm:text-3xl font-black text-[#00095B]">Các Phiên Bản Xe Ford Nổi Bật</h2>
-            </div>
+      <section class="bg-slate-50 border-y border-slate-200 py-14">
+      <div class="container mx-auto max-w-[1400px] px-4">
+        <div class="bg-gradient-to-r from-[#00095B] via-[#001489] to-[#002855] rounded-3xl p-8 sm:p-12 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-lg">
+          <div class="space-y-3 max-w-2xl">
+            <span class="inline-block bg-white/15 text-sky-200 text-xs font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full">
+              Xe Đã Qua Sử Dụng & Thu Cũ Đổi Mới
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-black leading-tight">
+              Kho Xe Đã Qua Sử Dụng Chính Hãng & Thu Cũ Đổi Mới
+            </h2>
+            <p class="text-slate-200 text-sm sm:text-base">
+              Thẩm định minh bạch tận nơi, thủ tục sang tên nhanh gọn, hỗ trợ tất toán ngân hàng và ưu đãi riêng khi đổi sang các dòng xe Ford thế hệ mới.
+            </p>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {featuredVehicles.map((v: any) => (
-              <a href={`/san-pham/${v.slug}`} class="bg-white border border-slate-200 rounded-2xl overflow-hidden hover:shadow-lg transition flex flex-col">
-                <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
-                  <img src={v.images?.[0] || '/og-logo.jpg'} alt={v.name} class="w-full h-full object-cover hover:scale-105 transition duration-300" />
-                </div>
-                <div class="p-4 flex flex-col flex-1 justify-between">
-                  <div>
-                    <h3 class="font-extrabold text-[#00095B] text-base mb-1 line-clamp-2">{v.name}</h3>
-                    {v.promo && <p class="text-xs text-[#0068D0] font-semibold line-clamp-2 mb-3">{v.promo}</p>}
-                  </div>
-                  <div class="pt-3 border-t border-slate-100">
-                    <p class="text-[11px] text-slate-500">Giá niêm yết</p>
-                    <p class="text-lg font-black text-[#00095B]">{formatPrice(Number(v.price))}</p>
-                  </div>
-                </div>
-              </a>
-            ))}
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="/xe-da-qua-su-dung" class="bg-white text-[#00095B] hover:bg-sky-100 font-extrabold px-7 py-3.5 rounded-full text-sm transition shadow-md">
+              Xem Xe Cũ & Định Giá →
+            </a>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
     )}
 
     <!-- 5. LÝ DO CHỌN ĐOAN ĐOAN FORD LONG AN -->

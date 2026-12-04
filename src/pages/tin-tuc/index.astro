@@ -1,140 +1,96 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import postsData from "../../data/posts.json";
-
-const rawPosts = (Array.isArray(postsData) ? postsData.filter((p) => !p?.isHidden) : []);
-
-// Làm sạch văn bản khỏi mã HTML để phục vụ tìm kiếm sâu trong nội dung bài viết
-function stripHtml(html) {
-  return String(html || "")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/<[^>]*>/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-// Chuẩn hóa nhóm chuyên mục để bài mới và bài cũ luôn khớp 100% với Menu
-function normalizeCatKey(cat) {
-  const s = String(cat || "").toLowerCase()
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d");
-  if (s.includes("so sanh") || s.includes("danh gia") || s.includes("tu van")) return "danh-gia-so-sanh";
-  if (s.includes("phap ly") || s.includes("dang kiem") || s.includes("thu tuc")) return "phap-ly-dang-kiem";
-  if (s.includes("kinh nghiem") || s.includes("dau tu") || s.includes("van tai")) return "kinh-nghiem-van-tai";
-  if (s.includes("ban giao") || s.includes("showroom") || s.includes("tin tuc")) return "tin-tuc-ban-giao";
-  return "khac";
-}
-
-const posts = rawPosts.map((p) => ({
-  ...p,
-  catKey: normalizeCatKey(p.category),
-  plainContent: stripHtml([p.title, p.summary, p.excerpt, p.category, p.content].join(" "))
-}));
+import siteConfig from "../../data/siteConfig.json";
+import posts from "../../data/posts.json";
 
 const categories = [
-  { label: "Tất Cả Chuyên Mục", key: "all" },
-  { label: "Đánh Giá & So Sánh Xe", key: "danh-gia-so-sanh" },
-  { label: "Thủ Tục Pháp Lý & Đăng Kiểm", key: "phap-ly-dang-kiem" },
-  { label: "Kinh Nghiệm Vận Tải & Đầu Tư", key: "kinh-nghiem-van-tai" },
-  { label: "Tin Tức & Bàn Giao Xe Showroom", key: "tin-tuc-ban-giao" }
+  "Tất cả",
+  "Giá Xe & Ưu Đãi",
+  "Đánh Giá & So Sánh",
+  "Kinh Nghiệm & Tư Vấn",
+  "Tin Thị Trường"
 ];
 
-// === START HAS VIDEO HELPER ===
-function itemHasVideo(item) {
-  if (!item) return false;
-  if (item.videoUrl && String(item.videoUrl).trim() !== "") return true;
-  if (item.youtubeUrl && String(item.youtubeUrl).trim() !== "") return true;
-  const bodyText = String(item.description || item.content || "");
-  return /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)[a-zA-Z0-9_-]{11}/i.test(bodyText);
-}
-// === END HAS VIDEO HELPER ===
+const sortedPosts = [...posts].sort((a: any, b: any) =>
+  String(b.date || "").localeCompare(String(a.date || ""))
+);
 ---
 
-<BaseLayout title="Tin Tức & Kinh Nghiệm Xe Ford | Đoan Đoan Ford Long An">
-  <main class="container mx-auto px-4 py-8 max-w-7xl">
-    <nav class="text-sm text-gray-500 mb-6">
-      <a href="/" class="hover:text-blue-600">Trang chủ</a> &gt; 
-      <span class="text-gray-900 font-semibold">Kiến Thức & Tin Tức</span>
-    </nav>
-
-    <div class="bg-gradient-to-r from-blue-900 via-blue-800 to-slate-900 text-white p-8 rounded-2xl mb-8 shadow-md">
-      <h1 class="text-2xl lg:text-4xl font-extrabold mb-2">Kiến Thức Chuyên Ngành & Tin Tức Đoan Đoan Ford</h1>
-      <p class="text-white/90 text-sm lg:text-base mb-6">Cập nhật bảng giá, khuyến mãi, đánh giá và kinh nghiệm sử dụng các dòng xe Ford chính hãng.</p>
-
-      <!-- Ô TÌM KIẾM THÔNG MINH (TÌM TIÊU ĐỀ + NỘI DUNG + CHẤP NHẬN KHÔNG DẤU / SAI CHÍNH TẢ) -->
-      <div class="relative max-w-2xl">
-        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400 text-lg pointer-events-none">🔍</span>
-        <input
-          type="text"
-          id="postSearchInput"
-          placeholder="Tìm kiếm tiêu đề hoặc nội dung trong bài (vd: bồn cám, trục vít, chenglong 4 chân, đăng kiểm...)"
-          class="w-full pl-12 pr-24 py-3.5 bg-white text-slate-900 border-2 border-transparent focus:border-amber-400 rounded-xl shadow-lg text-sm font-medium outline-none transition"
-        />
-        <button
-          type="button"
-          id="btnClearSearch"
-          class="hidden absolute inset-y-1.5 right-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold px-3 rounded-lg transition cursor-pointer"
-        >
-          ✕ Xóa
-        </button>
-      </div>
-      <p id="searchStatusText" class="text-xs text-amber-300 font-semibold mt-2.5 hidden"></p>
+<BaseLayout
+  title={`Tin Tức & Kiến Thức Xe Ford | ${siteConfig.shortName}`}
+  description="Cập nhật bảng giá xe Ford mới nhất tại Long An, bài viết đánh giá so sánh các phiên bản, kinh nghiệm mua xe trả góp và tin tức thị trường ô tô."
+>
+  <section class="bg-gradient-to-r from-[#00095B] via-[#001489] to-[#002855] text-white py-12 sm:py-16">
+    <div class="container mx-auto max-w-[1200px] px-4 text-center space-y-3">
+      <span class="inline-block bg-white/15 text-sky-200 text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full">
+        Cẩm Nang Ô Tô Ford
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight">
+        Tin Tức &amp; Đánh Giá Xe Ford
+      </h1>
+      <p class="text-slate-200 max-w-2xl mx-auto text-sm sm:text-base">
+        Bảng giá lăn bánh thực tế, so sánh chuyên sâu các phiên bản, kinh nghiệm trả góp và tin thị trường mới nhất từ {siteConfig.shortName}.
+      </p>
     </div>
+  </section>
 
-    <!-- THANH LỌC CHUYÊN MỤC TIN TỨC -->
-    <div class="flex overflow-x-auto gap-2.5 pb-4 mb-6 no-scrollbar">
+  <section class="container mx-auto max-w-[1320px] px-4 py-10 sm:py-14">
+    <!-- Thanh nút lọc danh mục -->
+    <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10" id="newsCatTabs">
       {categories.map((cat, idx) => (
         <button
           type="button"
-          data-cat-key={cat.key}
-          data-cat-label={cat.label}
-          class={"cat-tab px-4 py-2.5 rounded-xl font-bold text-sm whitespace-nowrap transition cursor-pointer " + (idx === 0 ? "bg-blue-600 text-white shadow-md" : "bg-white text-gray-700 border border-gray-200 hover:bg-gray-100")}
+          data-cat={cat}
+          class={`news-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer ${
+            idx === 0
+              ? "bg-[#00095B] text-white border-[#00095B] shadow-sm"
+              : "bg-white text-slate-700 border-slate-200 hover:border-[#00095B] hover:text-[#00095B]"
+          }`}
         >
-          {cat.label}
+          {cat}
         </button>
       ))}
     </div>
 
-    <!-- DANH SÁCH BÀI VIẾT -->
-    <div id="postsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {posts.map((post) => (
+    <!-- Danh sách bài viết -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="newsGrid">
+      {sortedPosts.map((post: any) => (
         <article
-          class="post-card bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-xl transition overflow-hidden flex flex-col"
-          data-cat-key={post.catKey}
-          data-title={post.title}
-          data-fulltext={post.plainContent}
+          data-post-cat={post.category}
+          class="news-card bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col"
         >
-          <a href={"/tin-tuc/" + post.slug} class="block overflow-hidden h-52 bg-slate-100 relative group">
+          <a href={`/tin-tuc/${post.slug}`} class="block aspect-[16/10] bg-slate-50 overflow-hidden relative p-3">
             <img
-              src={post.image || "/images/default-news.jpg"}
+              src={post.image || "/og-logo.jpg"}
               alt={post.title}
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
               loading="lazy"
+              class="w-full h-full object-contain hover:scale-105 transition duration-300"
             />
-                  {itemHasVideo(post) && (
-                    <span class="absolute bottom-2 right-2 bg-red-600/95 text-white text-[11px] font-bold px-2.5 py-1 rounded-md shadow-md flex items-center gap-1 z-10 pointer-events-none">🎬 Có Video</span>
-                  )}
-            <span class="absolute top-3 left-3 bg-blue-700/95 text-white text-[11px] font-bold px-3 py-1 rounded-lg shadow">
+            <span class="absolute top-3.5 left-3.5 bg-[#0068D0] text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-sm">
               {post.category}
             </span>
           </a>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+
+          <div class="p-6 flex flex-col flex-1 justify-between space-y-4">
             <div class="space-y-2.5">
-              <div class="flex items-center gap-3 text-xs text-gray-400">
+              <div class="text-xs text-slate-400 font-medium flex items-center gap-2">
                 <span>📅 {post.date}</span>
                 <span>•</span>
-                <span>✍️ {post.author || "Đoan Đoan Ford Long An"}</span>
+                <span>✍️ {post.author || siteConfig.shortName}</span>
               </div>
-              <h2 class="text-lg font-extrabold text-gray-900 hover:text-blue-600 transition line-clamp-2 leading-snug">
-                <a href={"/tin-tuc/" + post.slug}>{post.title}</a>
+              <h2 class="text-lg font-black text-[#00095B] leading-snug line-clamp-2">
+                <a href={`/tin-tuc/${post.slug}`} class="hover:text-[#0068D0] transition">
+                  {post.title}
+                </a>
               </h2>
-              <p class="text-sm text-gray-600 line-clamp-3 leading-relaxed">
-                {post.summary || post.excerpt || ""}
+              <p class="text-sm text-slate-600 line-clamp-3 leading-relaxed">
+                {post.excerpt || post.summary}
               </p>
             </div>
-            <div class="pt-2 border-t border-gray-100 flex items-center justify-between">
-              <a href={"/tin-tuc/" + post.slug} class="text-sm font-bold text-blue-600 hover:text-red-600 transition">
-                Đọc chi tiết &rarr;
+
+            <div class="pt-3 border-t border-slate-100">
+              <a href={`/tin-tuc/${post.slug}`} class="inline-flex items-center gap-1 text-sm font-extrabold text-[#0068D0] hover:text-[#00095B] transition">
+                Đọc chi tiết →
               </a>
             </div>
           </div>
@@ -142,157 +98,38 @@ function itemHasVideo(item) {
       ))}
     </div>
 
-    <!-- THÔNG BÁO KHI KHÔNG TÌM THẤY BÀI VIẾT -->
-    <div id="emptySearchState" class="hidden bg-white border border-slate-200 rounded-2xl p-12 text-center my-6 space-y-3">
-      <div class="text-4xl">🔎</div>
-      <h3 class="text-lg font-extrabold text-slate-800">Không tìm thấy bài viết nào khớp với yêu cầu</h3>
-      <p class="text-sm text-slate-500 max-w-md mx-auto">Hãy thử tìm bằng từ khóa ngắn gọn hơn (ví dụ: "bồn cám", "chenglong", "đăng kiểm") hoặc chọn lại "Tất Cả Chuyên Mục".</p>
-      <button type="button" id="btnResetFilter" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition cursor-pointer">
-        Xem toàn bộ bài viết
-      </button>
-    </div>
-  </main>
+    <p id="newsEmptyMsg" class="hidden text-center text-slate-500 text-sm py-12">
+      Chưa có bài viết nào trong chuyên mục này.
+    </p>
+  </section>
 
   <script is:inline>
-    (function() {
-      function toUnsigned(str) {
-        return String(str || "").toLowerCase()
-          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-          .replace(/[đĐ]/g, "d")
-          .replace(/[^a-z0-9\s]/g, " ")
-          .replace(/\s+/g, " ")
-          .trim();
-      }
+    (() => {
+      const tabs = document.querySelectorAll(".news-tab");
+      const cards = document.querySelectorAll(".news-card");
+      const emptyMsg = document.getElementById("newsEmptyMsg");
 
-      function editDistance(a, b) {
-        if (Math.abs(a.length - b.length) > 2) return 99;
-        const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
-        for (let j = 1; j <= b.length; j++) dp[0][j] = j;
-        for (let i = 1; i <= a.length; i++) {
-          for (let j = 1; j <= b.length; j++) {
-            dp[i][j] = a[i - 1] === b[j - 1]
-              ? dp[i - 1][j - 1]
-              : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
-          }
-        }
-        return dp[a.length][b.length];
-      }
-
-      function fuzzyMatch(queryRaw, targetTextRaw) {
-        const q = toUnsigned(queryRaw);
-        if (!q) return true;
-        const text = toUnsigned(targetTextRaw);
-        if (text.includes(q)) return true;
-
-        const qWords = q.split(" ").filter(Boolean);
-        const tWords = text.split(" ").filter(Boolean);
-
-        let matchedWords = 0;
-        for (const qw of qWords) {
-          if (text.includes(qw)) {
-            matchedWords++;
-            continue;
-          }
-          if (qw.length >= 4) {
-            const maxDist = qw.length >= 6 ? 2 : 1;
-            const foundTypo = tWords.some((tw) => tw.length >= 3 && editDistance(qw, tw) <= maxDist);
-            if (foundTypo) matchedWords++;
-          }
-        }
-        return matchedWords === qWords.length;
-      }
-
-      const searchInput = document.getElementById("postSearchInput");
-      const btnClear = document.getElementById("btnClearSearch");
-      const btnReset = document.getElementById("btnResetFilter");
-      const statusText = document.getElementById("searchStatusText");
-      const emptyState = document.getElementById("emptySearchState");
-      const catTabs = Array.from(document.querySelectorAll(".cat-tab"));
-      const cards = Array.from(document.querySelectorAll(".post-card"));
-
-      let currentCatKey = "all";
-
-      function setActiveTab(catKey) {
-        currentCatKey = catKey || "all";
-        catTabs.forEach((btn) => {
-          const isMatch = btn.getAttribute("data-cat-key") === currentCatKey;
-          if (isMatch) {
-            btn.className = "cat-tab px-4 py-2.5 rounded-xl font-bold text-sm whitespace-nowrap transition cursor-pointer bg-blue-600 text-white shadow-md";
-          } else {
-            btn.className = "cat-tab px-4 py-2.5 rounded-xl font-bold text-sm whitespace-nowrap transition cursor-pointer bg-white text-gray-700 border border-gray-200 hover:bg-gray-100";
-          }
-        });
-      }
-
-      function applyFilter() {
-        const query = searchInput ? searchInput.value.trim() : "";
-        if (btnClear) {
-          btnClear.classList.toggle("hidden", !query);
-        }
-
-        let visibleCount = 0;
-        cards.forEach((card) => {
-          const cardCat = card.getAttribute("data-cat-key") || "";
-          const fullText = card.getAttribute("data-fulltext") || "";
-
-          const catOk = currentCatKey === "all" || cardCat === currentCatKey;
-          const searchOk = fuzzyMatch(query, fullText);
-
-          if (catOk && searchOk) {
-            card.style.display = "";
-            visibleCount++;
-          } else {
-            card.style.display = "none";
-          }
-        });
-
-        if (emptyState) {
-          emptyState.classList.toggle("hidden", visibleCount > 0);
-        }
-
-        if (statusText) {
-          if (query || currentCatKey !== "all") {
-            statusText.classList.remove("hidden");
-            statusText.innerText = "✅ Đang hiển thị " + visibleCount + " / " + cards.length + " bài viết phù hợp";
-          } else {
-            statusText.classList.add("hidden");
-          }
-        }
-      }
-
-      // 1. Gắn sự kiện click cho thanh Menu ngang chuyên mục phía dưới
-      catTabs.forEach((btn) => {
+      tabs.forEach((btn) => {
         btn.addEventListener("click", () => {
-          const key = btn.getAttribute("data-cat-key") || "all";
-          setActiveTab(key);
-          applyFilter();
-          const newUrl = key === "all" ? "/tin-tuc" : "/tin-tuc?chuyen-muc=" + encodeURIComponent(key);
-          window.history.replaceState({}, "", newUrl);
+          const selected = btn.getAttribute("data-cat");
+
+          tabs.forEach((t) => {
+            const active = t === btn;
+            t.className = active
+              ? "news-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer bg-[#00095B] text-white border-[#00095B] shadow-sm"
+              : "news-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer bg-white text-slate-700 border-slate-200 hover:border-[#00095B] hover:text-[#00095B]";
+          });
+
+          let visible = 0;
+          cards.forEach((card) => {
+            const match = selected === "Tất cả" || card.getAttribute("data-post-cat") === selected;
+            card.style.display = match ? "" : "none";
+            if (match) visible++;
+          });
+
+          if (emptyMsg) emptyMsg.classList.toggle("hidden", visible > 0);
         });
       });
-
-      // 2. Gắn sự kiện ô tìm kiếm & nút đặt lại bộ lọc
-      searchInput?.addEventListener("input", applyFilter);
-
-      btnClear?.addEventListener("click", () => {
-        if (searchInput) searchInput.value = "";
-        applyFilter();
-      });
-
-      btnReset?.addEventListener("click", () => {
-        if (searchInput) searchInput.value = "";
-        setActiveTab("all");
-        applyFilter();
-        window.history.replaceState({}, "", "/tin-tuc");
-      });
-
-      // 3. Tự động lọc khi bấm từ Menu chính phía trên (?chuyen-muc=...)
-      const urlParams = new URLSearchParams(window.location.search);
-      const initialCat = urlParams.get("chuyen-muc");
-      if (initialCat && catTabs.some((b) => b.getAttribute("data-cat-key") === initialCat)) {
-        setActiveTab(initialCat);
-        applyFilter();
-      }
     })();
   </script>
 </BaseLayout>

@@ -1,5 +1,6 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CompareVariants from "../../components/CompareVariants.astro";
 import siteConfig from '../../data/siteConfig.json';
 import { allVehicles } from '../../data/vehicles.js';
 
@@ -26,8 +27,9 @@ const images = Array.isArray(vehicle?.images) && vehicle.images.length > 0
   ? vehicle.images
   : ['/og-logo.jpg'];
 
+const currentModelKey = vehicle.subKey || vehicle.subCategory || vehicle.category;
 const sameModelVariants = allVehicles.filter(
-  (v: any) => v.category === vehicle.category
+  (v: any) => (v.subKey || v.subCategory || v.category) === currentModelKey
 );
 
 const relatedVehicles = allVehicles
@@ -112,14 +114,17 @@ if (faqs.length > 0) {
     <section class="container mx-auto max-w-[1400px] px-4 py-8 sm:py-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <!-- Cột trái: Hình ảnh -->
-        <div class="lg:col-span-7 space-y-3">
-          <div class="bg-slate-100 rounded-3xl overflow-hidden aspect-[16/10] border border-slate-200 relative">
+        <div class="lg:col-span-7 space-y-3 lg:sticky lg:top-24">
+          <div id="mainGalleryBox" class="bg-slate-100 rounded-3xl overflow-hidden aspect-[16/10] border border-slate-200 relative group">
+            <button type="button" id="btnPrevImg" aria-label="Ảnh trước" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-[#00095B] shadow-md flex items-center justify-center text-2xl font-bold transition opacity-90 hover:opacity-100 cursor-pointer">‹</button>
+            <button type="button" id="btnNextImg" aria-label="Ảnh tiếp theo" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-[#00095B] shadow-md flex items-center justify-center text-2xl font-bold transition opacity-90 hover:opacity-100 cursor-pointer">›</button>
+            <span id="imgCounterBadge" class="absolute bottom-3 right-3 z-10 bg-black/60 text-white text-xs font-bold px-2.5 py-1 rounded-full backdrop-blur-sm">1 / 1</span>
             <img
               id="mainVehicleImg"
               src={images[0]}
               alt={vehicle.name}
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-contain p-2"
             />
             <div class="hidden w-full h-full items-center justify-center flex-col bg-gradient-to-br from-slate-100 to-slate-200 text-[#00095B] p-8 text-center">
               <span class="bg-[#00095B] text-white font-black italic px-4 py-1 rounded-full text-sm mb-3">Ford</span>
@@ -128,23 +133,45 @@ if (faqs.length > 0) {
             </div>
           </div>
 
-          {images.length > 1 && (
-            <div class="grid grid-cols-4 sm:grid-cols-5 gap-2.5">
-              {images.map((img: string, idx: number) => (
-                <button
-                  type="button"
-                  onclick={`document.getElementById('mainVehicleImg').src='${img}'; document.getElementById('mainVehicleImg').style.display='block';`}
-                  class="aspect-[16/10] rounded-xl overflow-hidden border-2 border-slate-200 hover:border-[#00095B] transition cursor-pointer bg-slate-100"
-                >
-                  <img src={img} alt={`${vehicle.name} - Ảnh ${idx + 1}`} class="w-full h-full object-cover" />
-                </button>
-              ))}
+          <div id="vehicleThumbsContainer" data-default-images={JSON.stringify(images)} class="flex items-center gap-2 overflow-x-auto pb-1.5 scroll-smooth">
+            {images.length > 1 && images.map((img: string, idx: number) => (
+              <button
+                type="button"
+                data-thumb-idx={idx}
+                class={`thumb-btn aspect-[16/10] rounded-xl overflow-hidden border-2 transition cursor-pointer bg-slate-100 ${idx === 0 ? "border-[#00095B]" : "border-slate-200 hover:border-[#00095B]"}`}
+              >
+                <img src={img} alt={`${vehicle.name} - Ảnh ${idx + 1}`} class="w-full h-full object-contain p-2" />
+              </button>
+            ))}
+          </div>
+        
+          <!-- 4 Ô Quyền lợi & Cam kết -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex flex-col gap-1">
+              <span class="text-base">🛡️</span>
+              <span class="text-xs font-extrabold text-[#00095B] leading-tight">Bảo hành chính hãng</span>
+              <span class="text-[11px] text-slate-500">Theo tiêu chuẩn Ford VN</span>
             </div>
-          )}
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex flex-col gap-1">
+              <span class="text-base">🏦</span>
+              <span class="text-xs font-extrabold text-[#00095B] leading-tight">Hỗ trợ vay đến 80%</span>
+              <span class="text-[11px] text-slate-500">Thủ tục nhanh, lãi ưu đãi</span>
+            </div>
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex flex-col gap-1">
+              <span class="text-base">🚗</span>
+              <span class="text-xs font-extrabold text-[#00095B] leading-tight">Lái thử tận nhà</span>
+              <span class="text-[11px] text-slate-500">Trải nghiệm thực tế miễn phí</span>
+            </div>
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex flex-col gap-1">
+              <span class="text-base">📄</span>
+              <span class="text-xs font-extrabold text-[#00095B] leading-tight">Đăng ký &amp; giao xe</span>
+              <span class="text-[11px] text-slate-500">Hỗ trợ trọn gói tận nơi</span>
+            </div>
+          </div>
         </div>
 
         <!-- Cột phải: Thông tin chính & CTA -->
-        <div class="lg:col-span-5 space-y-6">
+        <div class="lg:col-span-5 space-y-4">
           <div>
             <span class="inline-block bg-[#00095B]/10 text-[#00095B] text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full mb-3">
               {vehicle.subCategory || 'Ford Chính Hãng'}
@@ -183,6 +210,7 @@ if (faqs.length > 0) {
                     title={c.name}
                     data-color-name={c.name}
                     data-color-img={c.image || ""}
+                    data-color-images={JSON.stringify(Array.isArray(c.images) && c.images.length > 0 ? c.images : (c.image ? [c.image] : []))}
                     class={`color-swatch-btn w-8 h-8 rounded-full border-2 cursor-pointer transition shadow-sm ${idx === 0 ? "ring-2 ring-[#00095B] ring-offset-2 border-slate-300" : "border-slate-300 hover:scale-110"}`}
                     style={`background-color: ${c.hex};`}
                   ></button>
@@ -343,7 +371,7 @@ if (faqs.length > 0) {
                   src={rel.images?.[0] || '/og-logo.jpg'}
                   alt={rel.name}
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  class="w-full h-full object-cover"
+                  class="w-full h-full object-contain p-2"
                 />
                 <div class="hidden w-full h-full items-center justify-center bg-slate-100 text-[#00095B] font-black text-sm p-4 text-center">
                   {rel.name}
@@ -364,22 +392,125 @@ if (faqs.length > 0) {
     const swatchBtns = document.querySelectorAll(".color-swatch-btn");
     const colorNameEl = document.getElementById("selectedColorName");
     const mainImgEl = document.getElementById("mainVehicleImg");
+    const mainBoxEl = document.getElementById("mainGalleryBox");
+    const thumbsContainer = document.getElementById("vehicleThumbsContainer");
+    const btnPrev = document.getElementById("btnPrevImg");
+    const btnNext = document.getElementById("btnNextImg");
+    const counterBadge = document.getElementById("imgCounterBadge");
+
+    const defaultImages = JSON.parse(thumbsContainer?.getAttribute("data-default-images") || "[]");
+    let currentIndex = 0;
+    let currentGallery = defaultImages;
+    let autoPlayTimer = null;
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      if (currentGallery.length <= 1) return;
+      autoPlayTimer = setInterval(() => {
+        setMainImage((currentIndex + 1) % currentGallery.length, false);
+      }, 4000);
+    }
+
+    function setMainImage(idx, resetTimer = true) {
+      if (!currentGallery.length || !mainImgEl) return;
+      currentIndex = (idx >= 0 && idx < currentGallery.length) ? idx : 0;
+      mainImgEl.src = currentGallery[currentIndex];
+      mainImgEl.style.display = "block";
+      if (mainImgEl.nextElementSibling) mainImgEl.nextElementSibling.style.display = "none";
+
+      if (counterBadge) {
+        counterBadge.textContent = `${currentIndex + 1} / ${currentGallery.length}`;
+        counterBadge.style.display = currentGallery.length > 1 ? "inline-block" : "none";
+      }
+      if (btnPrev) btnPrev.style.display = currentGallery.length > 1 ? "flex" : "none";
+      if (btnNext) btnNext.style.display = currentGallery.length > 1 ? "flex" : "none";
+
+      thumbsContainer?.querySelectorAll(".thumb-btn").forEach((btn, i) => {
+        if (i === currentIndex) {
+          btn.classList.add("border-[#00095B]", "ring-2", "ring-[#00095B]/30", "opacity-100");
+          btn.classList.remove("border-slate-200", "opacity-75");
+          const thumbBox = btn.parentElement;
+          if (thumbBox) {
+            const targetLeft = btn.offsetLeft - (thumbBox.clientWidth / 2) + (btn.clientWidth / 2);
+            thumbBox.scrollTo({ left: targetLeft, behavior: "smooth" });
+          }
+        } else {
+          btn.classList.remove("border-[#00095B]", "ring-2", "ring-[#00095B]/30", "opacity-100");
+          btn.classList.add("border-slate-200", "opacity-75");
+        }
+      });
+
+      if (resetTimer) startAutoPlay();
+    }
+
+    function renderGallery(imgList, keepIndex = true) {
+      const validList = Array.isArray(imgList) && imgList.length > 0 ? imgList : defaultImages;
+      currentGallery = validList;
+      const targetIdx = (keepIndex && currentIndex < currentGallery.length) ? currentIndex : 0;
+
+      if (thumbsContainer) {
+        if (currentGallery.length <= 1) {
+          thumbsContainer.innerHTML = "";
+        } else {
+          thumbsContainer.innerHTML = currentGallery.map((url, idx) => `
+            <button
+              type="button"
+              data-thumb-idx="${idx}"
+              class="thumb-btn w-20 sm:w-24 shrink-0 aspect-[16/10] rounded-xl overflow-hidden border-2 transition cursor-pointer bg-slate-100 ${idx === targetIdx ? "border-[#00095B] ring-2 ring-[#00095B]/30 opacity-100" : "border-slate-200 opacity-75 hover:opacity-100 hover:border-[#00095B]"}"
+            >
+              <img src="${url}" alt="Góc chụp ${idx + 1}" class="w-full h-full object-contain p-2" />
+            </button>
+          `).join("");
+
+          thumbsContainer.querySelectorAll(".thumb-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              setMainImage(Number(btn.getAttribute("data-thumb-idx") || 0), true);
+            });
+          });
+        }
+      }
+      setMainImage(targetIdx, true);
+    }
+
+    btnPrev?.addEventListener("click", () => {
+      if (currentGallery.length <= 1) return;
+      setMainImage((currentIndex - 1 + currentGallery.length) % currentGallery.length, true);
+    });
+
+    btnNext?.addEventListener("click", () => {
+      if (currentGallery.length <= 1) return;
+      setMainImage((currentIndex + 1) % currentGallery.length, true);
+    });
+
+    mainBoxEl?.addEventListener("mouseenter", stopAutoPlay);
+    mainBoxEl?.addEventListener("mouseleave", startAutoPlay);
+
+    if (swatchBtns.length > 0) {
+      const firstImgs = JSON.parse(swatchBtns[0].getAttribute("data-color-images") || "[]");
+      renderGallery(firstImgs.length > 0 ? firstImgs : defaultImages, false);
+    } else {
+      renderGallery(defaultImages, false);
+    }
 
     swatchBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         const name = btn.getAttribute("data-color-name");
-        const img = btn.getAttribute("data-color-img");
+        const colorImgs = JSON.parse(btn.getAttribute("data-color-images") || "[]");
 
         swatchBtns.forEach((b) => b.classList.remove("ring-2", "ring-[#00095B]", "ring-offset-2"));
         btn.classList.add("ring-2", "ring-[#00095B]", "ring-offset-2");
 
         if (colorNameEl && name) colorNameEl.textContent = name;
-        if (mainImgEl && img) {
-          mainImgEl.src = img;
-          mainImgEl.style.display = "block";
-          if (mainImgEl.nextElementSibling) mainImgEl.nextElementSibling.style.display = "none";
-        }
+        renderGallery(colorImgs, true);
       });
     });
   </script>
+  <CompareVariants variants={sameModelVariants} currentSlug={vehicle.slug} modelName={vehicle.subCategory || "Các Phiên Bản"} />
 </BaseLayout>

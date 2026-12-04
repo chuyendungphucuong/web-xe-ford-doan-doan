@@ -35,6 +35,7 @@ export async function POST({ request }) {
       summary,
       description,
       images,
+      colors,
       chassisSpecs,
       specialSpecs,
       subCategory,
@@ -84,6 +85,14 @@ export async function POST({ request }) {
         if (subKey !== undefined && subKey !== '') vehicles[index].subKey = subKey;
         if (category !== undefined && category !== '') vehicles[index].category = category;
         if (images !== undefined) vehicles[index].images = images;
+        if (colors !== undefined) {
+          vehicles[index].colors = colors;
+          const firstColor = Array.isArray(colors) ? colors.find(c => (c.images && c.images.length > 0) || c.image) : null;
+          const hasCustomImages = Array.isArray(vehicles[index].images) && vehicles[index].images.length > 0;
+          if (!hasCustomImages && firstColor) {
+            vehicles[index].images = (firstColor.images && firstColor.images.length > 0) ? firstColor.images : [firstColor.image];
+          }
+        }
         if (chassisSpecs !== undefined) vehicles[index].chassisSpecs = chassisSpecs;
         if (specialSpecs !== undefined) vehicles[index].specialSpecs = specialSpecs;
         if (faqs !== undefined) vehicles[index].faqs = faqs;
@@ -126,6 +135,7 @@ export async function POST({ request }) {
         subKey: subKey || 'xe-tai-chuyen-dung',
         category: category || 'xe-tai-chuyen-dung',
         images: Array.isArray(images) ? images : [],
+        colors: Array.isArray(colors) ? colors : [],
         showrooms: ['247C Quốc Lộ 1A, Phường Long An, Tỉnh Tây Ninh'],
         chassisSpecs: chassisSpecs || {},
         specialSpecs: specialSpecs || {},

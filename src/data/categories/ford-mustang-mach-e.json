@@ -4,15 +4,16 @@
     "name": "Ford Mustang Mach-E Premium AWD",
     "brand": "Ford",
     "subCategory": "Ford Mustang Mach-E",
-    "category": "ford-mustang-mach-e",
+    "category": "xe-tai-chuyen-dung",
     "subKey": "ford-mustang-mach-e",
     "vehicleType": "suv_5",
-    "price": 0,
+    "price": 1699000000,
     "isFeatured": true,
-    "promo": "e-SUV thuần điện 395 PS / 550 km — Liên hệ đặt xe",
+    "promo": "Ưu đãi tháng 12/2026: Gói đặc quyền sạc công cộng miễn phí đến 5 năm trị giá đến 50 triệu đồng",
     "summary": "Ford Mustang Mach-E Premium AWD sở hữu động cơ điện kép 395 PS / 676 Nm, pin 88 kWh đi 550 km (WLTP), màn hình 15.5 inch, 10 loa B&O và trần kính toàn cảnh.",
     "images": [
-      "/images/ford-mustang-mach-e.jpg"
+      "/images/ford-mustang-mach-e-premium-awd-do-the-thao-62697.webp",
+      "/images/ford-mustang-mach-e-premium-awd-do-the-thao-72072.webp"
     ],
     "showrooms": [
       "247C Quốc Lộ 1A, Phường Long An, Tỉnh Tây Ninh"
@@ -42,30 +43,45 @@
       {
         "question": "Giải pháp sạc cho Mustang Mach-E tại nhà như thế nào?",
         "answer": "Xe hỗ trợ sạc tại nhà qua bộ sạc treo tường hoặc bộ sạc di động đi kèm, đồng thời tương thích với hệ thống trạm sạc nhanh chuẩn CCS2 tại Đại lý Ford và trạm sạc công cộng đối tác."
+      },
+      {
+        "question": "Mua Ford Mustang Mach-E Premium AWD tại Đoan Đoan Ford Long An có hỗ trợ lái thử và thu cũ đổi mới không?",
+        "answer": "Có. Đại lý hỗ trợ lái thử xe tận nơi tại Long An, TP.HCM và các tỉnh lân cận, đồng thời nhận định giá thu mua xe cũ giá cao để hỗ trợ khách hàng lên đời xe Ford mới nhanh chóng."
       }
     ],
-    "description": "<h2>Ford Mustang Mach-E Premium AWD: Phấn Khích Từ Cái Nhìn Đầu Tiên</h2><p><strong>Ford Mustang Mach-E Premium AWD</strong> là mẫu e-SUV thuần điện hiệu năng cao kế thừa trọn vẹn DNA thể thao huyền thoại của Mustang. Xe trang bị <strong>động cơ điện kép AWD</strong> đạt công suất <strong>395 PS</strong> và mô-men xoắn tức thì <strong>676 Nm</strong>, cùng bộ pin <strong>88 kWh</strong> cho tầm hoạt động lên đến <strong>550 km</strong> mỗi lần sạc (WLTP).</p><h3>Trang Bị Tương Lai Trên Mustang Mach-E</h3><ul><li><strong>Thiết kế &amp; Tiện ích độc đáo:</strong> Trần kính toàn cảnh, cửa mở điện một chạm E-Latch, cốp trước tiện dụng và phanh hiệu năng cao.</li><li><strong>Khoang lái kỹ thuật số:</strong> Màn hình trung tâm cỡ lớn <strong>15.5 inch</strong> SYNC 4A, bảng đồng hồ 10.2 inch và hệ thống âm thanh <strong>10 loa B&amp;O</strong> cao cấp.</li><li><strong>An toàn ADAS toàn diện:</strong> Camera 360, kiểm soát hành trình thích ứng dừng &amp; đi, phanh tự động khẩn cấp, cảnh báo điểm mù và hỗ trợ duy trì làn đường.</li></ul><p>Liên hệ ngay <strong>Đoan Đoan Ford Long An</strong> qua Hotline/Zalo <strong>0344 600 595</strong> để nhận thông tin đặt xe và trải nghiệm thực tế.</p>",
+    "description": "<p>Ford Mustang Mach-E Premium AWD: Phấn Khích Từ Cái Nhìn Đầu TiênFord Mustang Mach-E Premium AWD là mẫu e-SUV thuần điện hiệu năng cao kế thừa trọn vẹn DNA thể thao huyền thoại của Mustang. Xe trang bị động cơ điện kép AWD đạt công suất 395 PS và mô-men xoắn tức thì 676 Nm, cùng bộ pin 88 kWh cho tầm hoạt động lên đến 550 km mỗi lần sạc (WLTP).Trang Bị Tương Lai Trên Mustang Mach-EThiết kế &amp; Tiện ích độc đáo: Trần kính toàn cảnh, cửa mở điện một chạm E-Latch, cốp trước tiện dụng và phanh hiệu năng cao.Khoang lái kỹ thuật số: Màn hình trung tâm cỡ lớn 15.5 inch SYNC 4A, bảng đồng hồ 10.2 inch và hệ thống âm thanh 10 loa B&amp;O cao cấp.An toàn ADAS toàn diện: Camera 360, kiểm soát hành trình thích ứng dừng &amp; đi, phanh tự động khẩn cấp, cảnh báo điểm mù và hỗ trợ duy trì làn đường.Liên hệ ngay Đoan Đoan Ford Long An qua Hotline/Zalo 0344 600 595 để nhận thông tin đặt xe và trải nghiệm thực tế.</p>\n      <h3>Điểm nổi bật đáng tiền trên Ford Mustang Mach-E Premium AWD</h3>\n      <ul>\n        <li>Vận hành thuần điện êm ái, tăng tốc ấn tượng cùng hệ dẫn động 4 bánh toàn thời gian AWD bám đường vượt trội.</li><li>Nội thất tối giản tương lai với màn hình trung tâm cỡ lớn, công nghệ hỗ trợ lái tiên tiến.</li><li>Tiết kiệm chi phí vận hành và bảo dưỡng định kỳ đáng kể so với xe động cơ đốt trong truyền thống.</li>\n      </ul>\n      <h3>Tóm tắt thông số kỹ thuật ấn tượng</h3><ul><li><strong>Động cơ:</strong> Động cơ điện kép (Dual Electric Motor)</li><li><strong>Công suất cực đại:</strong> 395 PS (290,4 kW)</li><li><strong>Mô-men xoắn cực đại:</strong> 676 Nm</li><li><strong>Hệ dẫn động:</strong> Hai cầu chủ động toàn thời gian (AWD)</li><li><strong>Dung lượng pin khả dụng:</strong> 88 kWh (Cổng sạc chuẩn CCS2)</li><li><strong>Quãng đường mỗi lần sạc (WLTP):</strong> 550 km</li></ul>\n      <h3>Giá bán, Ưu đãi &amp; Dự toán trả góp tại Long An</h3>\n      <p>Hiện tại, <strong>Ford Mustang Mach-E Premium AWD</strong> có mức giá niêm yết <strong>1.699.000.000 VNĐ</strong> cùng chương trình ưu đãi: <strong>Ưu đãi tháng 12/2026: Gói đặc quyền sạc công cộng miễn phí đến 5 năm trị giá đến 50 triệu đồng</strong>. Khi mua xe trả góp qua hệ thống ngân hàng liên kết tại <strong>Đoan Đoan Ford Long An</strong>, khách hàng chỉ cần chuẩn bị trả trước khoảng <strong>339.800.000 VNĐ</strong> (20% giá trị xe), thời gian vay linh hoạt đến 8 năm với thủ tục duyệt hồ sơ nhanh gọn.</p>\n      <p>Để xem chi tiết chi phí đăng ký biển số tại Long An, TP.HCM hoặc các tỉnh lân cận, quý khách có thể sử dụng <a href=\"/tinh-lan-banh\"><strong>Công cụ Tính Giá Lăn Bánh</strong></a> hoặc liên hệ trực tiếp Hotline/Zalo <strong>0344 600 595</strong> để nhận báo giá lăn bánh thực tế tốt nhất và đặt lịch lái thử tận nơi.</p>",
     "colors": [
       {
         "name": "Đỏ Thể Thao",
-        "hex": "#B91C1C",
-        "image": ""
+        "hex": "#b91c1c",
+        "image": "/images/ford-mustang-mach-e-premium-awd-do-the-thao-62697.webp",
+        "images": [
+          "/images/ford-mustang-mach-e-premium-awd-do-the-thao-62697.webp",
+          "/images/ford-mustang-mach-e-premium-awd-do-the-thao-72072.webp"
+        ]
       },
       {
         "name": "Đen Huyền Bí",
         "hex": "#111827",
-        "image": ""
+        "image": "",
+        "images": []
       },
       {
         "name": "Trắng Ánh Sao",
-        "hex": "#F8FAFC",
-        "image": ""
+        "hex": "#f8fafc",
+        "image": "",
+        "images": []
       },
       {
         "name": "Xanh Mãnh Liệt",
-        "hex": "#1D4ED8",
-        "image": ""
+        "hex": "#1d4ed8",
+        "image": "",
+        "images": []
       }
-    ]
+    ],
+    "minPrice": 0,
+    "customBadges": [],
+    "videoUrl": "",
+    "upgradeOptions": []
   }
 ]
