@@ -1,0 +1,391 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import siteConfig from '../data/siteConfig.json';
+import { allVehicles } from '../data/vehicles.js';
+
+// Danh sách phiên bản Ford mặc định (hiển thị sẵn ngay cả khi file JSON chưa nhập dữ liệu)
+const defaultFordModels = [
+  { name: 'Ford Ranger XLS 4x2 AT', price: 707000000, type: 'pickup', group: 'Ford Ranger (Bán tải)' },
+  { name: 'Ford Ranger XLS 4x4 AT', price: 776000000, type: 'pickup', group: 'Ford Ranger (Bán tải)' },
+  { name: 'Ford Ranger Sport 4x4 AT', price: 864000000, type: 'pickup', group: 'Ford Ranger (Bán tải)' },
+  { name: 'Ford Ranger Wildtrak 4x4 AT', price: 979000000, type: 'pickup', group: 'Ford Ranger (Bán tải)' },
+  { name: 'Ford Ranger Stormtrak 4x4 AT', price: 1039000000, type: 'pickup', group: 'Ford Ranger (Bán tải)' },
+  { name: 'Ford Ranger Raptor 2.0L 4x4 AT', price: 1299000000, type: 'pickup', group: 'Ford Ranger (Bán tải)' },
+
+  { name: 'Ford Everest Ambiente 4x2 AT', price: 1099000000, type: 'suv_7', group: 'Ford Everest (SUV 7 chỗ)' },
+  { name: 'Ford Everest Sport 4x2 AT', price: 1178000000, type: 'suv_7', group: 'Ford Everest (SUV 7 chỗ)' },
+  { name: 'Ford Everest Titanium 4x2 AT', price: 1299000000, type: 'suv_7', group: 'Ford Everest (SUV 7 chỗ)' },
+  { name: 'Ford Everest Titanium+ 4x4 AT', price: 1468000000, type: 'suv_7', group: 'Ford Everest (SUV 7 chỗ)' },
+  { name: 'Ford Everest Platinum 4x4 AT', price: 1545000000, type: 'suv_7', group: 'Ford Everest (SUV 7 chỗ)' },
+
+  { name: 'Ford Territory Trend 1.5L AT', price: 759000000, type: 'suv_5', group: 'Ford Territory (SUV 5 chỗ)' },
+  { name: 'Ford Territory Titanium 1.5L AT', price: 849000000, type: 'suv_5', group: 'Ford Territory (SUV 5 chỗ)' },
+  { name: 'Ford Territory Sport 1.5L AT', price: 869000000, type: 'suv_5', group: 'Ford Territory (SUV 5 chỗ)' },
+  { name: 'Ford Territory Titanium X 1.5L AT', price: 889000000, type: 'suv_5', group: 'Ford Territory (SUV 5 chỗ)' },
+
+  { name: 'Ford Transit Trend 16 chỗ', price: 905000000, type: 'van_16', group: 'Ford Transit (16–18 chỗ)' },
+  { name: 'Ford Transit Premium 16 chỗ', price: 999000000, type: 'van_16', group: 'Ford Transit (16–18 chỗ)' },
+  { name: 'Ford Transit Premium+ 18 chỗ', price: 1087000000, type: 'van_16', group: 'Ford Transit (16–18 chỗ)' },
+
+  { name: 'Ford Explorer Limited 2.3L AWD', price: 2099000000, type: 'suv_7', group: 'Ford Explorer (SUV 7 chỗ)' }
+];
+
+const inferType = (v: any) => {
+  const txt = `${v?.category || ''} ${v?.subKey || ''} ${v?.name || ''}`.toLowerCase();
+  if (txt.includes('ranger') || txt.includes('raptor')) return 'pickup';
+  if (txt.includes('transit')) return 'van_16';
+  if (txt.includes('territory')) return 'suv_5';
+  return 'suv_7';
+};
+
+const vehicleOptions = allVehicles.length > 0
+  ? allVehicles.map((v: any) => ({
+      name: v.name,
+      price: Number(v.price) || 0,
+      type: v.vehicleType || inferType(v),
+      group: v.subCategory || 'Kho xe Ford'
+    }))
+  : defaultFordModels;
+
+const groupedOptions = vehicleOptions.reduce((acc: Record<string, any[]>, item: any) => {
+  if (!acc[item.group]) acc[item.group] = [];
+  acc[item.group].push(item);
+  return acc;
+}, {});
+---
+
+<BaseLayout
+  title={`Dự Toán Giá Lăn Bánh Xe Ford Mới Nhất | ${siteConfig.brandName}`}
+  description={`Công cụ tính giá lăn bánh xe Ford Ranger, Everest, Territory, Transit, Explorer chính xác theo thuế trước bạ xe du lịch (10%-12%) và xe bán tải (6%-7,2%).`}
+>
+  <main class="bg-slate-50 min-h-screen py-10 px-4">
+    <div class="container mx-auto max-w-6xl">
+      <!-- Tiêu đề trang -->
+      <div class="text-center max-w-3xl mx-auto mb-10 no-print">
+        <span class="inline-block bg-[#00095B]/10 text-[#00095B] text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
+          Công Cụ Chính Hãng
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-black text-[#00095B] mb-3">
+          Dự Toán Giá Lăn Bánh &amp; Trả Góp Xe Ford
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Chọn phiên bản xe Ford và nơi đăng ký để xem ngay chi phí lăn bánh và dự toán trả góp.
+        </p>
+      </div>
+
+      <!-- Tiêu đề khi in PDF -->
+      <div class="hidden print:block border-b-2 border-[#00095B] pb-4 mb-6">
+        <h1 class="text-xl font-black text-[#00095B] uppercase">{siteConfig.brandName} - BẢNG DỰ TOÁN GIÁ LĂN BÁNH XE FORD</h1>
+        <p class="text-xs text-slate-600 mt-1">Showroom: {siteConfig.address.full} | Hotline/Zalo: {siteConfig.hotlineDisplay} | Website: {siteConfig.domain}</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <!-- CỘT TRÁI: THÔNG SỐ CHỌN XE -->
+        <section class="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-sm space-y-5 no-print">
+          <h2 class="text-lg font-black text-[#00095B] border-b border-slate-100 pb-3">
+            1. Chọn Phiên Bản &amp; Khu Vực
+          </h2>
+
+          <div>
+            <label for="carSelect" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+              Dòng xe / Phiên bản Ford
+            </label>
+            <select id="carSelect" class="w-full border border-slate-300 rounded-xl px-3.5 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#00095B] bg-white">
+              {Object.entries(groupedOptions).map(([groupName, items]) => (
+                <optgroup label={groupName}>
+                  {items.map((car: any) => (
+                    <option value={car.price} data-type={car.type} data-name={car.name}>
+                      {car.name} — {(car.price / 1000000).toLocaleString('vi-VN')} triệu
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="vehicleType" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Loại xe
+              </label>
+              <select id="vehicleType" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#00095B] bg-white">
+                <option value="pickup">Xe bán tải</option>
+                <option value="suv_7">SUV 7 chỗ</option>
+                <option value="suv_5">SUV 5 chỗ</option>
+                <option value="van_16">Xe thương mại 16–18 chỗ</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="regionSelect" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Nơi đăng ký biển số
+              </label>
+              <select id="regionSelect" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#00095B] bg-white">
+                <option value="tinh" selected>Tây Ninh &amp; Các tỉnh khác</option>
+                <option value="hcm">TP. Hồ Chí Minh</option>
+                <option value="hanoi">Hà Nội</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="listPriceInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Giá niêm yết (VNĐ)
+              </label>
+              <input
+                type="number"
+                id="listPriceInput"
+                step="1000000"
+                class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#00095B] focus:outline-none focus:border-[#00095B]"
+              />
+            </div>
+
+            <div>
+              <label for="discountInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Ưu đãi giảm giá (VNĐ)
+              </label>
+              <input
+                type="number"
+                id="discountInput"
+                value="0"
+                step="1000000"
+                placeholder="VD: 20000000"
+                class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-emerald-700 focus:outline-none focus:border-[#00095B]"
+              />
+            </div>
+          </div>
+
+          <!-- Tùy chọn trả góp -->
+          <div class="pt-4 border-t border-slate-100 space-y-4">
+            <h3 class="text-sm font-black text-[#00095B]">2. Dự Toán Vay Trả Góp (Tùy chọn)</h3>
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label for="downPercent" class="block text-[11px] font-bold text-slate-600 mb-1">Trả trước (%)</label>
+                <select id="downPercent" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-900 bg-white">
+                  <option value="20" selected>20%</option>
+                  <option value="30">30%</option>
+                  <option value="40">40%</option>
+                  <option value="50">50%</option>
+                </select>
+              </div>
+              <div>
+                <label for="loanYears" class="block text-[11px] font-bold text-slate-600 mb-1">Thời hạn (Năm)</label>
+                <select id="loanYears" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-900 bg-white">
+                  <option value="5">5 năm</option>
+                  <option value="7" selected>7 năm</option>
+                  <option value="8">8 năm</option>
+                </select>
+              </div>
+              <div>
+                <label for="interestRate" class="block text-[11px] font-bold text-slate-600 mb-1">Lãi suất (%/năm)</label>
+                <input type="number" id="interestRate" value="8.5" step="0.1" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-900" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CỘT PHẢI: BẢNG KẾT QUẢ CHI TIẾT -->
+        <section class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 mb-5">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-[#0068D0]">Bảng Dự Toán Chi Tiết</p>
+              <h2 id="resCarName" class="text-xl sm:text-2xl font-black text-[#00095B] mt-0.5">Ford Ranger XLS 4x2 AT</h2>
+            </div>
+            <span id="resRegionBadge" class="bg-slate-100 text-[#00095B] text-xs font-bold px-3.5 py-1.5 rounded-full">
+              Tây Ninh &amp; Các tỉnh khác
+            </span>
+          </div>
+
+          <!-- Bảng kê từng khoản -->
+          <div class="divide-y divide-slate-100 text-sm">
+            <div class="py-3 flex justify-between items-center">
+              <span class="text-slate-600">Giá niêm yết</span>
+              <span id="resListPrice" class="font-bold text-slate-900">0 VNĐ</span>
+            </div>
+            <div id="rowDiscount" class="py-3 justify-between items-center hidden">
+              <span class="text-emerald-700 font-medium">Ưu đãi giảm giá trực tiếp</span>
+              <span id="resDiscount" class="font-bold text-emerald-700">- 0 VNĐ</span>
+            </div>
+            <div class="py-3 flex justify-between items-center">
+              <span class="text-slate-600">
+                Lệ phí trước bạ (<strong id="resTaxRate" class="text-[#00095B]">6%</strong>)
+              </span>
+              <span id="resRegTax" class="font-bold text-slate-900">0 VNĐ</span>
+            </div>
+            <div class="py-3 flex justify-between items-center">
+              <span class="text-slate-600">Phí cấp biển số</span>
+              <span id="resPlateFee" class="font-bold text-slate-900">0 VNĐ</span>
+            </div>
+            <div class="py-3 flex justify-between items-center">
+              <span class="text-slate-600">Phí đăng kiểm lưu hành</span>
+              <span id="resInspectFee" class="font-bold text-slate-900">90.000 VNĐ</span>
+            </div>
+            <div class="py-3 flex justify-between items-center">
+              <span class="text-slate-600">Phí bảo trì đường bộ (1 năm)</span>
+              <span id="resRoadFee" class="font-bold text-slate-900">0 VNĐ</span>
+            </div>
+            <div class="py-3 flex justify-between items-center">
+              <span class="text-slate-600">Bảo hiểm TNDS bắt buộc (1 năm)</span>
+              <span id="resTndsFee" class="font-bold text-slate-900">0 VNĐ</span>
+            </div>
+          </div>
+
+          <!-- Tổng lăn bánh -->
+          <div class="mt-5 bg-[#00095B] text-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-sky-200 font-bold">Tổng Giá Lăn Bánh Dự Kiến</p>
+              <p class="text-[11px] text-slate-300 mt-0.5">(Chưa bao gồm bảo hiểm vật chất thân vỏ tự nguyện)</p>
+            </div>
+            <p id="resTotalRolling" class="text-2xl sm:text-3xl font-black text-white">0 VNĐ</p>
+          </div>
+
+          <!-- Khối tóm tắt trả góp -->
+          <div class="mt-5 bg-slate-50 border border-slate-200 rounded-2xl p-5">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#00095B] mb-3">
+              Dự Toán Trả Góp Ngân Hàng
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+              <div>
+                <p class="text-xs text-slate-500">Cần chuẩn bị nhận xe</p>
+                <p id="resCashNeeded" class="text-base font-black text-[#00095B] mt-0.5">0 VNĐ</p>
+                <p class="text-[11px] text-slate-500">(Trả trước + Phí lăn bánh)</p>
+              </div>
+              <div>
+                <p class="text-xs text-slate-500">Số tiền vay ngân hàng</p>
+                <p id="resLoanAmount" class="text-base font-bold text-slate-900 mt-0.5">0 VNĐ</p>
+              </div>
+              <div>
+                <p class="text-xs text-slate-500">Góp tháng đầu dự kiến</p>
+                <p id="resMonthlyPay" class="text-base font-black text-[#0068D0] mt-0.5">0 VNĐ</p>
+                <p class="text-[11px] text-slate-500">(Gốc + Lãi giảm dần)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nút hành động -->
+          <div class="mt-6 flex flex-wrap gap-3 no-print">
+            <a
+              href={`tel:${siteConfig.hotlineRaw}`}
+              class="flex-1 min-w-[180px] text-center bg-[#00095B] hover:bg-[#001489] text-white font-extrabold py-3 px-5 rounded-full text-sm transition shadow"
+            >
+              📞 Gọi Nhận Ưu Đãi: {siteConfig.hotlineDisplay}
+            </a>
+            <a
+              href={siteConfig.zaloUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 min-w-[160px] text-center bg-[#0068D0] hover:bg-[#0052A3] text-white font-bold py-3 px-5 rounded-full text-sm transition"
+            >
+              💬 Gửi Bảng Tính Qua Zalo
+            </a>
+            <button
+              type="button"
+              onclick="window.print()"
+              class="border-2 border-[#00095B] text-[#00095B] hover:bg-[#00095B] hover:text-white font-bold py-3 px-5 rounded-full text-sm transition cursor-pointer"
+            >
+              🖨️ In / Lưu PDF
+            </button>
+          </div>
+
+          <p class="text-[11px] text-slate-500 mt-4 italic">
+            * Lưu ý: Bảng tính mang tính chất tham khảo. Liên hệ trực tiếp {siteConfig.brandName} ({siteConfig.hotlineDisplay}) để nhận báo giá lăn bánh tốt nhất kèm chương trình khuyến mãi trong tháng.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script is:inline>
+    const TAX_RULES = {
+      suv_5:  { tax: { tinh: 0.10, hcm: 0.10, hanoi: 0.12 },  plate: { tinh: 1000000, hcm: 20000000, hanoi: 20000000 }, tnds: 480700,  road: 1560000, inspect: 90000 },
+      suv_7:  { tax: { tinh: 0.10, hcm: 0.10, hanoi: 0.12 },  plate: { tinh: 1000000, hcm: 20000000, hanoi: 20000000 }, tnds: 873400,  road: 1560000, inspect: 90000 },
+      pickup: { tax: { tinh: 0.06, hcm: 0.06, hanoi: 0.072 }, plate: { tinh: 500000,  hcm: 500000,   hanoi: 500000 },   tnds: 480700,  road: 2160000, inspect: 90000 },
+      van_16: { tax: { tinh: 0.02, hcm: 0.02, hanoi: 0.02 },  plate: { tinh: 500000,  hcm: 500000,   hanoi: 500000 },   tnds: 3054000, road: 3240000, inspect: 90000 }
+    };
+
+    const REGION_LABELS = {
+      tinh: 'Tây Ninh & Các tỉnh khác',
+      hcm: 'TP. Hồ Chí Minh',
+      hanoi: 'Hà Nội'
+    };
+
+    const fmt = (n) => new Intl.NumberFormat('vi-VN').format(Math.round(n || 0)) + ' VNĐ';
+
+    const carSelect = document.getElementById('carSelect');
+    const vehicleType = document.getElementById('vehicleType');
+    const regionSelect = document.getElementById('regionSelect');
+    const listPriceInput = document.getElementById('listPriceInput');
+    const discountInput = document.getElementById('discountInput');
+    const downPercent = document.getElementById('downPercent');
+    const loanYears = document.getElementById('loanYears');
+    const interestRate = document.getElementById('interestRate');
+
+    function syncFromCar() {
+      const opt = carSelect.options[carSelect.selectedIndex];
+      listPriceInput.value = opt.value || 0;
+      vehicleType.value = opt.getAttribute('data-type') || 'pickup';
+      document.getElementById('resCarName').textContent = opt.getAttribute('data-name') || opt.textContent;
+      calculate();
+    }
+
+    function calculate() {
+      const listPrice = Math.max(0, Number(listPriceInput.value) || 0);
+      const discount = Math.max(0, Number(discountInput.value) || 0);
+      const type = vehicleType.value;
+      const region = regionSelect.value;
+      const rule = TAX_RULES[type] || TAX_RULES.suv_5;
+
+      const taxRate = rule.tax[region];
+      const regTax = Math.round(listPrice * taxRate);
+      const plateFee = rule.plate[region];
+      const regFeesTotal = regTax + plateFee + rule.inspect + rule.road + rule.tnds;
+
+      const netCarPrice = Math.max(0, listPrice - discount);
+      const totalRolling = netCarPrice + regFeesTotal;
+
+      // Trả góp
+      const dpPct = (Number(downPercent.value) || 20) / 100;
+      const years = Number(loanYears.value) || 7;
+      const rateYear = (Number(interestRate.value) || 8.5) / 100;
+      const loanAmount = Math.round(netCarPrice * (1 - dpPct));
+      const downPayment = netCarPrice - loanAmount;
+      const cashNeeded = downPayment + regFeesTotal;
+      const monthlyFirst = (loanAmount / (years * 12)) + (loanAmount * (rateYear / 12));
+
+      // Cập nhật giao diện
+      document.getElementById('resRegionBadge').textContent = REGION_LABELS[region];
+      document.getElementById('resListPrice').textContent = fmt(listPrice);
+
+      const rowDiscount = document.getElementById('rowDiscount');
+      if (discount > 0) {
+        rowDiscount.classList.remove('hidden');
+        rowDiscount.classList.add('flex');
+        document.getElementById('resDiscount').textContent = '- ' + fmt(discount);
+      } else {
+        rowDiscount.classList.add('hidden');
+        rowDiscount.classList.remove('flex');
+      }
+
+      document.getElementById('resTaxRate').textContent = (taxRate * 100).toLocaleString('vi-VN') + '%';
+      document.getElementById('resRegTax').textContent = fmt(regTax);
+      document.getElementById('resPlateFee').textContent = fmt(plateFee);
+      document.getElementById('resInspectFee').textContent = fmt(rule.inspect);
+      document.getElementById('resRoadFee').textContent = fmt(rule.road);
+      document.getElementById('resTndsFee').textContent = fmt(rule.tnds);
+      document.getElementById('resTotalRolling').textContent = fmt(totalRolling);
+
+      document.getElementById('resCashNeeded').textContent = fmt(cashNeeded);
+      document.getElementById('resLoanAmount').textContent = fmt(loanAmount);
+      document.getElementById('resMonthlyPay').textContent = fmt(monthlyFirst);
+    }
+
+    carSelect.addEventListener('change', syncFromCar);
+    [vehicleType, regionSelect, listPriceInput, discountInput, downPercent, loanYears, interestRate].forEach((el) => {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    });
+
+    syncFromCar();
+  </script>
+</BaseLayout>

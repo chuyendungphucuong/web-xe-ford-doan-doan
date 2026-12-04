@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import siteConfig from '../data/siteConfig.json';
+---
+
+<BaseLayout
+  title={`Chính Sách Bảo Mật Thông Tin | ${siteConfig.brandName}`}
+  description={`Cam kết bảo mật thông tin cá nhân, số điện thoại, email và hồ sơ dự toán mua xe Ford của khách hàng tại ${siteConfig.brandName}.`}
+>
+  <main class="bg-slate-50 min-h-screen py-12 px-4">
+    <div class="container mx-auto max-w-4xl bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm">
+      <div class="border-b border-slate-200 pb-5 mb-6">
+        <span class="inline-block bg-[#00095B]/10 text-[#00095B] text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full mb-3">
+          Quy Định &amp; Cam Kết
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-black text-[#00095B]">
+          Chính Sách Bảo Mật Thông Tin Khách Hàng
+        </h1>
+        <p class="text-xs text-slate-500 mt-2">
+          Đơn vị chủ quản: <strong>{siteConfig.brandName}</strong> • Website: <strong>{siteConfig.domain.replace(/^https?:\/\//, '')}</strong>
+        </p>
+      </div>
+
+      <div class="space-y-6 text-sm sm:text-base text-slate-700 leading-relaxed">
+        <section>
+          <h2 class="text-lg font-extrabold text-[#00095B] mb-2">1. Mục đích thu thập thông tin</h2>
+          <p>
+            Khi quý khách để lại thông tin (Họ tên, Số điện thoại/Zalo, Email, dòng xe Ford quan tâm) tại website <strong>{siteConfig.domain.replace(/^https?:\/\//, '')}</strong>, chúng tôi chỉ sử dụng dữ liệu này cho các mục đích hợp pháp sau:
+          </p>
+          <ul class="list-disc pl-5 mt-2 space-y-1.5">
+            <li>Tư vấn thông số kỹ thuật, gửi bảng báo giá lăn bánh và chương trình ưu đãi xe Ford mới nhất.</li>
+            <li>Hỗ trợ đặt lịch lái thử xe tại Showroom hoặc tận nhà theo yêu cầu.</li>
+            <li>Hỗ trợ kiểm tra hồ sơ vay trả góp ngân hàng và các thủ tục đăng ký, giao xe.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-lg font-extrabold text-[#00095B] mb-2">2. Cam kết bảo mật tuyệt đối</h2>
+          <p>
+            <strong>{siteConfig.brandName}</strong> cam kết không bán, chia sẻ, trao đổi hoặc tiết lộ thông tin cá nhân của khách hàng cho bất kỳ bên thứ ba nào vì mục đích thương mại. Dữ liệu chỉ được lưu trữ nội bộ để bộ phận tư vấn bán hàng hỗ trợ trực tiếp cho quý khách.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-lg font-extrabold text-[#00095B] mb-2">3. Thời gian lưu trữ &amp; Quyền của khách hàng</h2>
+          <p>
+            Thông tin của quý khách được lưu trữ trong suốt quá trình tư vấn, mua xe và chăm sóc hậu mãi. Quý khách có quyền yêu cầu kiểm tra, cập nhật hoặc xóa bỏ hoàn toàn thông tin cá nhân khỏi hệ thống bất kỳ lúc nào bằng cách liên hệ trực tiếp với chúng tôi.
+          </p>
+        </section>
+
+        <section class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+          <h2 class="text-base font-extrabold text-[#00095B] mb-2">4. Thông tin liên hệ đơn vị quản lý</h2>
+          <p class="font-bold text-slate-900">{siteConfig.shortName}</p>
+          <p class="mt-1">Địa chỉ Showroom: <strong>{siteConfig.address.full}</strong></p>
+          <p class="mt-1">
+            Hotline / Zalo: <a href={`tel:${siteConfig.hotlineRaw}`} class="font-extrabold text-[#00095B] hover:underline">{siteConfig.hotlineDisplay}</a>
+          </p>
+          <p class="mt-1">
+            Email: <a href={`mailto:${siteConfig.email}`} class="text-[#0068D0] hover:underline">{siteConfig.email}</a>
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

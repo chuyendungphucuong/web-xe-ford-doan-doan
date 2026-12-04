@@ -1,0 +1,160 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { allVehiclesAdmin as allVehicles } from '../../data/vehicles.js';
+
+const totalVehicles = allVehicles ? allVehicles.length : 27;
+---
+
+<AdminLayout title="Bảng Điều Khiển Tổng Quan (Dashboard)" activeTab="dashboard">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+      <div>
+        <p class="text-xs font-bold text-slate-500 uppercase">Tổng số xe trong kho</p>
+        <p class="text-3xl font-black text-blue-700 mt-2">{totalVehicles} <span class="text-sm font-normal text-slate-500">mẫu xe</span></p>
+      </div>
+      <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl">🚗</div>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+      <div>
+        <p class="text-xs font-bold text-slate-500 uppercase">Bài viết Tin tức & Pháp lý</p>
+        <p class="text-3xl font-black text-emerald-600 mt-2">12 <span class="text-sm font-normal text-slate-500">bài viết</span></p>
+      </div>
+      <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-2xl">📝</div>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+      <div>
+        <p class="text-xs font-bold text-slate-500 uppercase">Trạng thái Database</p>
+        <p class="text-lg font-extrabold text-red-600 mt-2">Đã đồng bộ chuẩn</p>
+      </div>
+      <div class="w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center text-2xl">⚡</div>
+    </div>
+  </div>
+
+  <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+    <h2 class="text-base font-bold text-slate-900 border-b pb-3">Thao tác quản trị nhanh</h2>
+    <div class="flex flex-wrap gap-4">
+      <a href="/admin/products" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-3 rounded-xl text-sm transition shadow-sm">
+        🚗 Quản lý & Sửa nhanh giá xe
+      </a>
+      <a href="/admin/products/edit" class="bg-red-600 hover:bg-red-700 text-white font-bold px-5 py-3 rounded-xl text-sm transition shadow-sm">
+        + Thêm phiên bản xe Ford mới
+      </a>
+      <a href="/admin/posts" class="bg-slate-800 hover:bg-slate-900 text-white font-bold px-5 py-3 rounded-xl text-sm transition shadow-sm">
+        📝 Quản lý bài viết tin tức
+      </a>
+    </div>
+  </div>
+</AdminLayout>
+
+<script>
+
+  // === START ADMIN YOUTUBE FIELD ===
+  function injectYouTubeAdminField() {
+    if (document.getElementById("videoUrl")) return;
+
+    // Tìm form hoặc một trong các ô chuẩn của trang sản phẩm
+    const anchorInput =
+      document.querySelector("[name=\"promo\"]") ||
+      document.querySelector("#promo") ||
+      document.querySelector("[name=\"priceText\"]") ||
+      document.querySelector("#priceText") ||
+      document.querySelector("[name=\"summary\"]") ||
+      document.querySelector("#summary") ||
+      document.querySelector("[name=\"slug\"]") ||
+      document.querySelector("#slug") ||
+      document.querySelector("[name=\"name\"]") ||
+      document.querySelector("#name");
+
+    if (!anchorInput) return;
+
+    // Tìm khối bao ngoài của ô input đó để chèn ngay phía sau
+    const wrapper = anchorInput.closest("div") || anchorInput.parentElement;
+    if (!wrapper || !wrapper.parentElement) return;
+
+    const videoBox = document.createElement("div");
+    videoBox.className = "col-span-1 md:col-span-2 my-3 bg-red-50/80 p-4 rounded-xl border-2 border-red-200 shadow-sm";
+    videoBox.innerHTML = `
+      <label for="videoUrl" class="block text-sm font-bold text-red-700 mb-1.5 flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-600 text-white text-xs">▶</span>
+        🎬 Link Video YouTube / YouTube Shorts Thực Tế (Tùy chọn)
+      </label>
+      <input
+        type="url"
+        id="videoUrl"
+        name="videoUrl"
+        placeholder="Dán link YouTube vào đây (VD: https://www.youtube.com/watch?v=... hoặc https://youtube.com/shorts/...)"
+        class="w-full px-3.5 py-2.5 bg-white border border-red-300 rounded-lg text-sm text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-red-500"
+      />
+      <p class="text-xs text-slate-600 mt-1.5">
+        💡 Mẹo: Khi dán mã JSON 1-Click có trường <code>"videoUrl"</code> hoặc dán trực tiếp link YouTube vào ô này, trang sản phẩm sẽ tự động hiển thị khung phát Video HD.
+      </p>
+    `;
+
+    wrapper.parentNode.insertBefore(videoBox, wrapper.nextSibling);
+
+    // Tự động bắt sự kiện когда người dùng dán JSON 1-Click vào bất kỳ ô textarea nào
+    const allTextareas = document.querySelectorAll("textarea");
+    allTextareas.forEach(ta => {
+      ta.addEventListener("input", () => {
+        try {
+          const val = ta.value.trim();
+          if (val.startsWith("{") && val.endsWith("}")) {
+            const parsed = JSON.parse(val);
+            if (parsed.videoUrl || parsed.youtubeUrl) {
+              const vInput = document.getElementById("videoUrl");
+              if (vInput) vInput.value = parsed.videoUrl || parsed.youtubeUrl;
+            }
+          }
+        } catch (e) {}
+      });
+    });
+
+    // Bắt sự kiện click vào nút 1-Click để tự điền videoUrl nếu có trong JSON
+    document.addEventListener("click", () => {
+      setTimeout(() => {
+        allTextareas.forEach(ta => {
+          try {
+            const val = ta.value.trim();
+            if (val.startsWith("{") && val.endsWith("}")) {
+              const parsed = JSON.parse(val);
+              const vInput = document.getElementById("videoUrl");
+              if (vInput && (parsed.videoUrl || parsed.youtubeUrl) && !vInput.value) {
+                vInput.value = parsed.videoUrl || parsed.youtubeUrl;
+              }
+            }
+          } catch (e) {}
+        });
+      }, 80);
+    });
+
+    // Can thiệp tự động vào window.fetch để đảm bảo khi bấm Lưu sản phẩm, trường videoUrl luôn được gửi kèm trong JSON payload
+    if (!window.__patchedFetchForVideo) {
+      window.__patchedFetchForVideo = true;
+      const origFetch = window.fetch;
+      window.fetch = async function(input, init) {
+        try {
+          if (init && init.method && init.method.toUpperCase() === "POST" && typeof init.body === "string") {
+            const vInput = document.getElementById("videoUrl");
+            if (vInput && init.body.trim().startsWith("{")) {
+              const bodyObj = JSON.parse(init.body);
+              bodyObj.videoUrl = vInput.value.trim();
+              init.body = JSON.stringify(bodyObj);
+            }
+          }
+        } catch (e) {}
+        return origFetch.apply(this, arguments);
+      };
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", injectYouTubeAdminField);
+  } else {
+    injectYouTubeAdminField();
+  }
+  document.addEventListener("astro:page-load", injectYouTubeAdminField);
+  // === END ADMIN YOUTUBE FIELD ===
+
+</script>

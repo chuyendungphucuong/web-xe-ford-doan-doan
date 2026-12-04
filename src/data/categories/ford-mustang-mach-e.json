@@ -1,0 +1,71 @@
+[
+  {
+    "slug": "ford-mustang-mach-e-premium-awd",
+    "name": "Ford Mustang Mach-E Premium AWD",
+    "brand": "Ford",
+    "subCategory": "Ford Mustang Mach-E",
+    "category": "ford-mustang-mach-e",
+    "subKey": "ford-mustang-mach-e",
+    "vehicleType": "suv_5",
+    "price": 0,
+    "isFeatured": true,
+    "promo": "e-SUV thuần điện 395 PS / 550 km — Liên hệ đặt xe",
+    "summary": "Ford Mustang Mach-E Premium AWD sở hữu động cơ điện kép 395 PS / 676 Nm, pin 88 kWh đi 550 km (WLTP), màn hình 15.5 inch, 10 loa B&O và trần kính toàn cảnh.",
+    "images": [
+      "/images/ford-mustang-mach-e.jpg"
+    ],
+    "showrooms": [
+      "247C Quốc Lộ 1A, Phường Long An, Tỉnh Tây Ninh"
+    ],
+    "chassisSpecs": {
+      "Động cơ": "Động cơ điện kép (Dual Electric Motor)",
+      "Công suất cực đại": "395 PS (290,4 kW)",
+      "Mô-men xoắn cực đại": "676 Nm",
+      "Hệ dẫn động": "Hai cầu chủ động toàn thời gian (AWD)",
+      "Dung lượng pin khả dụng": "88 kWh (Cổng sạc chuẩn CCS2)",
+      "Quãng đường mỗi lần sạc (WLTP)": "550 km",
+      "Kích thước (DxRxC)": "4.728 x 1.881 x 1.627 mm",
+      "Chiều dài cơ sở": "2.984 mm",
+      "Khoảng sáng gầm xe": "158 mm",
+      "Cỡ lốp & Mâm": "225/55 R19 - Vành hợp kim nhôm 19 inch, Phanh đĩa hiệu năng cao"
+    },
+    "specialSpecs": {
+      "Ngoại thất biểu tượng": "Trần kính toàn cảnh, Cửa mở điện một chạm E-Latch, Cốp trước tiện dụng, Đèn LED Projector tự động chống chói",
+      "Nội thất & Âm thanh": "Màn hình cảm ứng 15.5 inch SYNC 4A, Đồng hồ 10.2 inch, Dàn 10 loa B&O, Ghế trước chỉnh điện 10 hướng nhớ vị trí",
+      "Công nghệ lái & ADAS": "Chế độ lái 1 bàn đạp (1-Pedal Drive), Camera 360, ACC Stop & Go, BLIS, LKA/LDW, FCW & AEB, TPMS"
+    },
+    "faqs": [
+      {
+        "question": "Ford Mustang Mach-E Premium AWD chạy được bao nhiêu km sau một lần sạc?",
+        "answer": "Với bộ pin dung lượng khả dụng 88 kWh, Mustang Mach-E đạt quãng đường di chuyển 550 km cho mỗi lần sạc đầy theo tiêu chuẩn WLTP."
+      },
+      {
+        "question": "Giải pháp sạc cho Mustang Mach-E tại nhà như thế nào?",
+        "answer": "Xe hỗ trợ sạc tại nhà qua bộ sạc treo tường hoặc bộ sạc di động đi kèm, đồng thời tương thích với hệ thống trạm sạc nhanh chuẩn CCS2 tại Đại lý Ford và trạm sạc công cộng đối tác."
+      }
+    ],
+    "description": "<h2>Ford Mustang Mach-E Premium AWD: Phấn Khích Từ Cái Nhìn Đầu Tiên</h2><p><strong>Ford Mustang Mach-E Premium AWD</strong> là mẫu e-SUV thuần điện hiệu năng cao kế thừa trọn vẹn DNA thể thao huyền thoại của Mustang. Xe trang bị <strong>động cơ điện kép AWD</strong> đạt công suất <strong>395 PS</strong> và mô-men xoắn tức thì <strong>676 Nm</strong>, cùng bộ pin <strong>88 kWh</strong> cho tầm hoạt động lên đến <strong>550 km</strong> mỗi lần sạc (WLTP).</p><h3>Trang Bị Tương Lai Trên Mustang Mach-E</h3><ul><li><strong>Thiết kế &amp; Tiện ích độc đáo:</strong> Trần kính toàn cảnh, cửa mở điện một chạm E-Latch, cốp trước tiện dụng và phanh hiệu năng cao.</li><li><strong>Khoang lái kỹ thuật số:</strong> Màn hình trung tâm cỡ lớn <strong>15.5 inch</strong> SYNC 4A, bảng đồng hồ 10.2 inch và hệ thống âm thanh <strong>10 loa B&amp;O</strong> cao cấp.</li><li><strong>An toàn ADAS toàn diện:</strong> Camera 360, kiểm soát hành trình thích ứng dừng &amp; đi, phanh tự động khẩn cấp, cảnh báo điểm mù và hỗ trợ duy trì làn đường.</li></ul><p>Liên hệ ngay <strong>Đoan Đoan Ford Long An</strong> qua Hotline/Zalo <strong>0344 600 595</strong> để nhận thông tin đặt xe và trải nghiệm thực tế.</p>",
+    "colors": [
+      {
+        "name": "Đỏ Thể Thao",
+        "hex": "#B91C1C",
+        "image": ""
+      },
+      {
+        "name": "Đen Huyền Bí",
+        "hex": "#111827",
+        "image": ""
+      },
+      {
+        "name": "Trắng Ánh Sao",
+        "hex": "#F8FAFC",
+        "image": ""
+      },
+      {
+        "name": "Xanh Mãnh Liệt",
+        "hex": "#1D4ED8",
+        "image": ""
+      }
+    ]
+  }
+]

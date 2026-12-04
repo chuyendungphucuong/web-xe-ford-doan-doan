@@ -1,0 +1,346 @@
+[
+  {
+    "slug": "ford-everest-active-2-0l-at-4x2",
+    "name": "Ford Everest Active 2.0L AT 4x2",
+    "brand": "Ford",
+    "subCategory": "Ford Everest",
+    "category": "ford-everest",
+    "subKey": "ford-everest",
+    "vehicleType": "suv_7",
+    "price": 0,
+    "isFeatured": true,
+    "promo": "Bảo hành 5 năm / 150.000 km — Liên hệ nhận báo giá",
+    "summary": "Ford Everest Active 2.0L AT 4x2 kết hợp hài hòa giữa tính thực dụng và bền bỉ: động cơ 2.0L Turbo Diesel 170 PS, hộp số 10AT, màn hình 12 inch và gói an toàn chủ động.",
+    "images": [
+      "/images/ford-everest.jpg"
+    ],
+    "showrooms": [
+      "247C Quốc Lộ 1A, Phường Long An, Tỉnh Tây Ninh"
+    ],
+    "chassisSpecs": {
+      "Động cơ": "Turbo Diesel 2.0L I4 TDCi, trục cam kép, làm mát khí nạp",
+      "Dung tích xi-lanh": "1.996 cc",
+      "Công suất cực đại": "170 PS / 3.500 vòng/phút",
+      "Mô-men xoắn cực đại": "405 Nm / 1.750 - 2.500 vòng/phút",
+      "Hộp số": "Số tự động 10 cấp (10AT)",
+      "Hệ dẫn động": "Một cầu chủ động (4x2)",
+      "Mức tiêu thụ nhiên liệu (tổ hợp)": "7,2 L/100 km",
+      "Kích thước (DxRxC)": "4.914 x 1.923 x 1.842 mm",
+      "Chiều dài cơ sở": "2.900 mm",
+      "Khoảng sáng gầm xe": "200 mm",
+      "Cỡ lốp & Mâm": "255/65 R18 - Vành hợp kim 18 inch"
+    },
+    "specialSpecs": {
+      "Đèn chiếu sáng": "LED tự động bật đèn",
+      "Màn hình giải trí": "TFT cảm ứng 12 inch, SYNC 4A, 8 loa",
+      "Bảng đồng hồ": "Màn hình kỹ thuật số 8 inch",
+      "An toàn": "Camera lùi, Cảm biến trước & sau, Cảnh báo lệch làn & giữ làn, Phanh tự động khẩn cấp, 7 túi khí",
+      "Bảo hành": "5 năm hoặc 150.000 km"
+    },
+    "faqs": [
+      {
+        "question": "Ford Everest Active 2.0L AT 4x2 được bảo hành bao lâu?",
+        "answer": "Khách hàng mua Ford Everest Mới được hưởng gói bảo hành tiêu chuẩn lên tới 5 năm hoặc 150.000 km tùy điều kiện nào đến trước."
+      }
+    ],
+    "description": "<h2>Ford Everest Active 2.0L AT 4x2: Năng Động Mỗi Ngày</h2><p><strong>Ford Everest Active 2.0L AT 4x2</strong> là lựa chọn thông minh cho gia đình và doanh nghiệp cần một mẫu SUV 7 chỗ rộng rãi, tiết kiệm nhiên liệu (7,2 L/100 km) nhưng vẫn đầy đủ công nghệ an toàn. Xe trang bị màn hình trung tâm <strong>12 inch</strong>, cảm biến đỗ xe trước sau, cảnh báo lệch làn, hỗ trợ giữ làn và phanh tránh va chạm.</p><p>Liên hệ <strong>Đoan Đoan Ford Long An</strong> (Hotline/Zalo <strong>0344 600 595</strong>) để nhận báo giá lăn bánh tốt nhất.</p>",
+    "colors": [
+      {
+        "name": "Bạc",
+        "hex": "#CBD5E1",
+        "image": ""
+      },
+      {
+        "name": "Xám Meteor",
+        "hex": "#64748B",
+        "image": ""
+      },
+      {
+        "name": "Đen",
+        "hex": "#111827",
+        "image": ""
+      },
+      {
+        "name": "Trắng Tuyết",
+        "hex": "#F8FAFC",
+        "image": ""
+      },
+      {
+        "name": "Xanh Thạch Anh",
+        "hex": "#5E716A",
+        "image": ""
+      }
+    ]
+  },
+  {
+    "slug": "ford-everest-sport-2-0l-at-4x2",
+    "name": "Ford Everest Sport 2.0L AT 4x2",
+    "brand": "Ford",
+    "subCategory": "Ford Everest",
+    "category": "ford-everest",
+    "subKey": "ford-everest",
+    "vehicleType": "suv_7",
+    "price": 0,
+    "isFeatured": true,
+    "promo": "Bảo hành 5 năm / 150.000 km — Liên hệ nhận ưu đãi",
+    "summary": "Ford Everest Sport 2.0L AT 4x2 mang diện mạo thể thao tối màu cá tính, mâm hợp kim 20 inch, màn hình 12 inch, nguồn điện 220V và gói công nghệ hỗ trợ lái hiện đại.",
+    "images": [
+      "/images/ford-everest.jpg"
+    ],
+    "showrooms": [
+      "247C Quốc Lộ 1A, Phường Long An, Tỉnh Tây Ninh"
+    ],
+    "chassisSpecs": {
+      "Động cơ": "Turbo Diesel 2.0L I4 TDCi",
+      "Công suất cực đại": "170 PS / 3.500 vòng/phút",
+      "Mô-men xoắn cực đại": "405 Nm / 1.750 - 2.500 vòng/phút",
+      "Hộp số": "Số tự động 10 cấp (10AT)",
+      "Hệ dẫn động": "Một cầu chủ động (4x2)",
+      "Mức tiêu thụ nhiên liệu (tổ hợp)": "7,5 L/100 km",
+      "Cỡ lốp & Mâm": "255/55 R20 - Vành hợp kim 20 inch"
+    },
+    "specialSpecs": {
+      "Ngoại thất": "Gói chi tiết thể thao tối màu, Cửa hậu đóng/mở điện",
+      "Nội thất & Tiện nghi": "Màn hình 12 inch SYNC 4A, Ghế lái & ghế phụ chỉnh điện 8 hướng, Điều hòa tự động 2 vùng, Ổ cắm 400W (220V)",
+      "An toàn": "Camera 360, Cảm biến trước sau, Ga tự động thích ứng (ACC), Cảnh báo điểm mù BLIS, Giữ làn đường, Phanh khẩn cấp AEB"
+    },
+    "faqs": [
+      {
+        "question": "Everest Sport có điểm gì nổi bật hơn bản Active?",
+        "answer": "Everest Sport sở hữu diện mạo thể thao tối màu, vành hợp kim 20 inch, cửa hậu đóng/mở điện, Camera 360, ga tự động thích ứng ACC và cảnh báo điểm mù BLIS."
+      }
+    ],
+    "description": "<h2>Ford Everest Sport 2.0L AT 4x2: Thể Thao, Đậm Cá Tính</h2><p><strong>Ford Everest Sport 2.0L AT 4x2</strong> nổi bật với các chi tiết ngoại thất tối màu mạnh mẽ, mâm <strong>20 inch</strong>, màn hình giải trí <strong>12 inch</strong>, nguồn điện 220V tiện dụng cùng loạt công nghệ an toàn cao cấp như Camera 360, ACC và BLIS.</p><p>Liên hệ ngay <strong>Đoan Đoan Ford Long An</strong> (Hotline/Zalo <strong>0344 600 595</strong>) để xem xe và lái thử thực tế.</p>",
+    "colors": [
+      {
+        "name": "Bạc",
+        "hex": "#CBD5E1",
+        "image": ""
+      },
+      {
+        "name": "Xám Meteor",
+        "hex": "#64748B",
+        "image": ""
+      },
+      {
+        "name": "Đen",
+        "hex": "#111827",
+        "image": ""
+      },
+      {
+        "name": "Trắng Tuyết",
+        "hex": "#F8FAFC",
+        "image": ""
+      },
+      {
+        "name": "Xanh Thạch Anh",
+        "hex": "#5E716A",
+        "image": ""
+      }
+    ]
+  },
+  {
+    "slug": "ford-everest-platinum-2-0l-at-4x2",
+    "name": "Ford Everest Platinum 2.0L AT 4x2",
+    "brand": "Ford",
+    "subCategory": "Ford Everest",
+    "category": "ford-everest",
+    "subKey": "ford-everest",
+    "vehicleType": "suv_7",
+    "price": 0,
+    "isFeatured": true,
+    "promo": "Bảo hành 5 năm / 150.000 km — Liên hệ nhận báo giá",
+    "summary": "Ford Everest Platinum 2.0L AT 4x2 kết hợp thiết kế sang trọng, đèn LED Matrix, cửa sổ trời toàn cảnh, đồng hồ 12.4 inch và không gian 7 chỗ đẳng cấp.",
+    "images": [
+      "/images/ford-everest.jpg"
+    ],
+    "showrooms": [
+      "247C Quốc Lộ 1A, Phường Long An, Tỉnh Tây Ninh"
+    ],
+    "chassisSpecs": {
+      "Động cơ": "Turbo Diesel 2.0L I4 TDCi",
+      "Công suất cực đại": "170 PS / 3.500 vòng/phút",
+      "Mô-men xoắn cực đại": "405 Nm / 1.750 - 2.500 vòng/phút",
+      "Hộp số": "Số tự động 10 cấp (10AT)",
+      "Hệ dẫn động": "Một cầu chủ động (4x2)",
+      "Mức tiêu thụ nhiên liệu (tổ hợp)": "7,4 L/100 km",
+      "Cỡ lốp & Mâm": "255/55 R20 - Vành hợp kim 20 inch"
+    },
+    "specialSpecs": {
+      "Đèn chiếu sáng": "LED Matrix tự động chống chói",
+      "Ngoại thất": "Cửa sổ trời toàn cảnh Panorama, Cửa hậu đóng/mở điện",
+      "Nội thất": "Ghế da cao cấp chỉnh điện 8 hướng, Hàng ghế thứ 3 gập điện, Đồng hồ 12.4 inch, Màn hình 12 inch SYNC 4A",
+      "An toàn ADAS": "Camera 360, ACC, BLIS, LKA/LDW, FCW & AEB, TPMS"
+    },
+    "faqs": [
+      {
+        "question": "Everest Platinum 2.0L 4x2 có cửa sổ trời toàn cảnh không?",
+        "answer": "Có, phiên bản Platinum được trang bị cửa sổ trời toàn cảnh Panorama, đèn pha LED Matrix chống chói và hàng ghế thứ 3 gập điện tiện lợi."
+      }
+    ],
+    "description": "<h2>Ford Everest Platinum 2.0L AT 4x2: Sang Trọng &amp; Linh Hoạt</h2><p><strong>Ford Everest Platinum 2.0L AT 4x2</strong> mang đến không gian nội thất cao cấp với cửa sổ trời toàn cảnh, bảng đồng hồ <strong>12.4 inch</strong>, đèn pha <strong>LED Matrix</strong> và gói công nghệ hỗ trợ lái thông minh toàn diện.</p><p>Liên hệ <strong>Đoan Đoan Ford Long An</strong> (Hotline/Zalo <strong>0344 600 595</strong>) để nhận bảng tính lăn bánh chi tiết.</p>",
+    "colors": [
+      {
+        "name": "Bạc",
+        "hex": "#CBD5E1",
+        "image": ""
+      },
+      {
+        "name": "Xám Meteor",
+        "hex": "#64748B",
+        "image": ""
+      },
+      {
+        "name": "Đen",
+        "hex": "#111827",
+        "image": ""
+      },
+      {
+        "name": "Trắng Tuyết",
+        "hex": "#F8FAFC",
+        "image": ""
+      },
+      {
+        "name": "Xanh Thạch Anh",
+        "hex": "#5E716A",
+        "image": ""
+      }
+    ]
+  },
+  {
+    "slug": "ford-everest-platinum-2-0l-at-4x4",
+    "name": "Ford Everest Platinum 2.0L AT 4x4",
+    "brand": "Ford",
+    "subCategory": "Ford Everest",
+    "category": "ford-everest",
+    "subKey": "ford-everest",
+    "vehicleType": "suv_7",
+    "price": 0,
+    "isFeatured": true,
+    "promo": "Bảo hành 5 năm / 150.000 km — Liên hệ nhận báo giá",
+    "summary": "Ford Everest Platinum 2.0L AT 4x4 trang bị hệ dẫn động 2 cầu chủ động, kiểm soát đường địa hình, hỗ trợ đổ đèo cùng loạt trang bị sang trọng chuẩn Platinum.",
+    "images": [
+      "/images/ford-everest.jpg"
+    ],
+    "showrooms": [
+      "247C Quốc Lộ 1A, Phường Long An, Tỉnh Tây Ninh"
+    ],
+    "chassisSpecs": {
+      "Động cơ": "Turbo Diesel 2.0L I4 TDCi",
+      "Công suất cực đại": "170 PS / 3.500 vòng/phút",
+      "Mô-men xoắn cực đại": "405 Nm / 1.750 - 2.500 vòng/phút",
+      "Hộp số": "Số tự động 10 cấp (10AT)",
+      "Hệ dẫn động": "Hai cầu chủ động (4x4) + Kiểm soát đường địa hình",
+      "Mức tiêu thụ nhiên liệu (tổ hợp)": "7,8 L/100 km",
+      "Cỡ lốp & Mâm": "255/55 R20 - Vành hợp kim 20 inch"
+    },
+    "specialSpecs": {
+      "Đèn chiếu sáng": "LED Matrix tự động chống chói",
+      "Ngoại thất": "Cửa sổ trời toàn cảnh Panorama, Cửa hậu đóng/mở điện",
+      "Nội thất": "Ghế da cao cấp, Hàng ghế thứ 3 gập điện, Đồng hồ 12.4 inch, Màn hình 12 inch SYNC 4A",
+      "An toàn & Địa hình": "Camera 360, Hỗ trợ đổ đèo, ACC, BLIS, LKA/LDW, AEB, TPMS"
+    },
+    "faqs": [
+      {
+        "question": "Everest Platinum 2.0L 4x4 phù hợp với nhu cầu nào?",
+        "answer": "Phiên bản 4x4 đặc biệt phù hợp cho khách hàng thường xuyên đi đường đèo dốc, dã ngoại hoặc di chuyển đa địa hình nhưng vẫn yêu cầu sự êm ái và sang trọng."
+      }
+    ],
+    "description": "<h2>Ford Everest Platinum 2.0L AT 4x4: Mạnh Mẽ, Chinh Phục Mọi Hành Trình</h2><p><strong>Ford Everest Platinum 2.0L AT 4x4</strong> bổ sung hệ dẫn động 2 cầu chủ động, kiểm soát đường địa hình và hỗ trợ đổ đèo trên nền tảng trang bị cao cấp nhất của dòng Platinum.</p><p>Liên hệ <strong>Đoan Đoan Ford Long An</strong> (Hotline/Zalo <strong>0344 600 595</strong>) để đăng ký lái thử và nhận ưu đãi mới nhất.</p>",
+    "colors": [
+      {
+        "name": "Bạc",
+        "hex": "#CBD5E1",
+        "image": ""
+      },
+      {
+        "name": "Xám Meteor",
+        "hex": "#64748B",
+        "image": ""
+      },
+      {
+        "name": "Đen",
+        "hex": "#111827",
+        "image": ""
+      },
+      {
+        "name": "Trắng Tuyết",
+        "hex": "#F8FAFC",
+        "image": ""
+      },
+      {
+        "name": "Xanh Thạch Anh",
+        "hex": "#5E716A",
+        "image": ""
+      }
+    ]
+  },
+  {
+    "slug": "ford-everest-platinum-plus-2-3l-at-4x4",
+    "name": "Ford Everest Platinum+ 2.3L EcoBoost AT 4x4",
+    "brand": "Ford",
+    "subCategory": "Ford Everest",
+    "category": "ford-everest",
+    "subKey": "ford-everest",
+    "vehicleType": "suv_7",
+    "price": 0,
+    "isFeatured": true,
+    "promo": "Phiên bản đầu bảng 2.3L EcoBoost 300 PS — Liên hệ đặt xe",
+    "summary": "Ford Everest Platinum+ 2.3L AT 4x4 sở hữu động cơ xăng 2.3L EcoBoost 300 PS / 446 Nm, cần số điện tử 10AT, mâm 21 inch, ghế thông gió/sưởi chỉnh điện 10 hướng và 12 loa B&O.",
+    "images": [
+      "/images/ford-everest.jpg"
+    ],
+    "showrooms": [
+      "247C Quốc Lộ 1A, Phường Long An, Tỉnh Tây Ninh"
+    ],
+    "chassisSpecs": {
+      "Động cơ": "Xăng EcoBoost 2.3L I4 GTDi, DOHC, làm mát khí nạp",
+      "Dung tích xi-lanh": "2.261 cc",
+      "Công suất cực đại": "300 PS / 5.500 vòng/phút",
+      "Mô-men xoắn cực đại": "446 Nm / 3.500 vòng/phút",
+      "Hộp số": "Số tự động 10 cấp điện tử (10AT E-Shifter)",
+      "Hệ dẫn động": "Hai cầu chủ động (4x4) + Kiểm soát đường địa hình",
+      "Cỡ lốp & Mâm": "275/45 R21 - Vành hợp kim 21 inch"
+    },
+    "specialSpecs": {
+      "Âm thanh": "Dàn âm thanh 12 loa B&O cao cấp",
+      "Nội thất đầu bảng": "Ghế da cao cấp có thông gió & sưởi, chỉnh điện 10 hướng nhớ vị trí ghế lái, Hàng ghế 3 gập điện",
+      "Ngoại thất": "Chữ nổi PLATINUM trên nắp capo, Đèn LED Matrix, Cửa sổ trời toàn cảnh Panorama, Mâm 21 inch",
+      "An toàn": "Camera 360, Gói ADAS đầy đủ (ACC, BLIS, LKA/LDW, AEB, TPMS)"
+    },
+    "faqs": [
+      {
+        "question": "Ford Everest Platinum+ 2.3L có gì khác biệt nhất?",
+        "answer": "Đây là phiên bản cao cấp nhất dùng động cơ xăng 2.3L EcoBoost mạnh 300 PS, cần số điện tử 10AT, mâm hợp kim 21 inch, ghế da thông gió & sưởi chỉnh điện 10 hướng cùng dàn 12 loa B&O."
+      }
+    ],
+    "description": "<h2>Ford Everest Platinum+ 2.3L AT 4x4: Đẳng Cấp Dẫn Đầu</h2><p><strong>Ford Everest Platinum+ 2.3L AT 4x4</strong> nâng tầm trải nghiệm SUV 7 chỗ với khối động cơ xăng <strong>2.3L EcoBoost</strong> mạnh mẽ <strong>300 PS / 446 Nm</strong>, hộp số tự động 10 cấp điện tử, mâm hợp kim <strong>21 inch</strong>, ghế trước thông gió &amp; sưởi cùng dàn âm thanh <strong>12 loa B&amp;O</strong> sống động.</p><p>Liên hệ ngay <strong>Đoan Đoan Ford Long An</strong> (Hotline/Zalo <strong>0344 600 595</strong>) để nhận thông tin đặt xe và báo giá lăn bánh chi tiết.</p>",
+    "colors": [
+      {
+        "name": "Bạc",
+        "hex": "#CBD5E1",
+        "image": ""
+      },
+      {
+        "name": "Xám Meteor",
+        "hex": "#64748B",
+        "image": ""
+      },
+      {
+        "name": "Đen",
+        "hex": "#111827",
+        "image": ""
+      },
+      {
+        "name": "Trắng Tuyết",
+        "hex": "#F8FAFC",
+        "image": ""
+      },
+      {
+        "name": "Xanh Thạch Anh",
+        "hex": "#5E716A",
+        "image": ""
+      }
+    ]
+  }
+]

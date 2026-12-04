@@ -1,0 +1,7 @@
+---
+const catParam = Astro.url.searchParams.get('cat')?.trim();
+if (catParam && catParam !== 'all') {
+  return Astro.redirect(`/danh-muc/${encodeURIComponent(catParam)}`, 301);
+}
+return Astro.redirect('/danh-muc/xe-tai-chuyen-dung', 301);
+---
