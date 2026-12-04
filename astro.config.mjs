@@ -14,6 +14,9 @@ export default defineConfig({
   }),
   integrations: [react(), sitemap()],
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+    server: {
+      allowedHosts: true
+    }
   }
 });
