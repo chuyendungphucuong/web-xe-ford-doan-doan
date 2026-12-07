@@ -18,11 +18,44 @@ if (!post) {
   return Astro.redirect('/404');
 }
 
-const cleanContent = (post.content || '')
-  .replace(/&lt;/g, '<')
-  .replace(/&gt;/g, '>')
-  .replace(/&amp;/g, '&')
-  .replace(/<img(?![^>]*\balt=)([^>]*)>/gi, `<img alt="${(post.title || 'Đoan Đoan Ford Long An').replace(/"/g, '&quot;')}" loading="lazy"$1>`);
+function formatArticleContent(rawHtml: string, fallbackTitle: string) {
+  const safeFallback = (fallbackTitle || 'Đoan Đoan Ford Long An').trim();
+  let html = (rawHtml || '')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+
+  const existingFigures: string[] = [];
+  html = html.replace(/<figure\b[\s\S]*?<\/figure>/gi, (match) => {
+    existingFigures.push(match);
+    return `__FIGURE_PLACEHOLDER_${existingFigures.length - 1}__`;
+  });
+
+  html = html.replace(/(?:<p>\s*)?(<img\b[^>]*>)(?:\s*<\/p>)?/gi, (_, imgTag) => {
+    const altMatch = imgTag.match(/\balt=["']([^"']*)["']/i);
+    const titleMatch = imgTag.match(/\btitle=["']([^"']*)["']/i);
+    const captionText = (altMatch?.[1]?.trim() || titleMatch?.[1]?.trim() || safeFallback);
+    const escapedCaption = captionText.replace(/"/g, '&quot;');
+
+    let finalImg = imgTag;
+    if (altMatch) {
+      if (!altMatch[1].trim()) {
+        finalImg = finalImg.replace(/\balt=["'][^"']*["']/i, `alt="${escapedCaption}"`);
+      }
+    } else {
+      finalImg = finalImg.replace(/<img\b/i, `<img alt="${escapedCaption}"`);
+    }
+    if (!/\bloading=/i.test(finalImg)) {
+      finalImg = finalImg.replace(/<img\b/i, '<img loading="lazy"');
+    }
+
+    return `<figure>${finalImg}<figcaption>${captionText}</figcaption></figure>`;
+  });
+
+  return html.replace(/__FIGURE_PLACEHOLDER_(\d+)__/g, (_, idx) => existingFigures[Number(idx)] || '');
+}
+
+const cleanContent = formatArticleContent(post.content || '', post.title || 'Đoan Đoan Ford Long An');')}" loading="lazy"$1>`);
 
 const related = posts.filter((p: any) => p.slug !== slug).slice(0, 3);
 const faqs = Array.isArray(post.faqs) ? post.faqs.filter((f: any) => f?.q && f?.a) : [];

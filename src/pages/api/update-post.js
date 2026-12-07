@@ -4,8 +4,20 @@ import path from 'path';
 export async function POST({ request }) {
   try {
     const data = await request.json();
-    const { slug, title, category, author, summary, image,
-      videoUrl, content } = data;
+    const {
+      slug,
+      title,
+      category,
+      author,
+      excerpt,
+      summary,
+      faqs,
+      image,
+      videoUrl,
+      date,
+      updatedAt,
+      content
+    } = data;
 
     if (!slug || !title) {
       return new Response(JSON.stringify({ success: false, message: 'Vui lòng nhập đầy đủ Tiêu đề và Slug bài viết.' }), {
@@ -21,31 +33,45 @@ export async function POST({ request }) {
     }
 
     const index = posts.findIndex((p) => p.slug === slug);
-    const currentDate = new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: 'long', year: 'numeric' });
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const cleanFaqs = Array.isArray(faqs)
+      ? faqs
+          .filter((f) => f && (f.q || f.question) && (f.a || f.answer))
+          .map((f) => ({
+            q: String(f.q || f.question).trim(),
+            a: String(f.a || f.answer).trim()
+          }))
+      : [];
 
     if (index !== -1) {
-      // Cập nhật bài viết cũ
       posts[index] = {
         ...posts[index],
         title,
-        category: category || 'Kinh Nghiệm Vận Tải & Đầu Tư',
-        author: author || 'Đoan Đoan Ford Long An',
-        summary: summary || '',
-        image: image || posts[index].image,
-        videoUrl: videoUrl || "",
-        content: content || posts[index].content
+        category: category || posts[index].category || 'Kinh Nghiệm & Tư Vấn',
+        author: author || posts[index].author || 'Đoan Đoan Ford Long An',
+        excerpt: excerpt !== undefined ? excerpt : (posts[index].excerpt || ''),
+        summary: summary !== undefined ? summary : (posts[index].summary || ''),
+        faqs: Array.isArray(faqs) ? cleanFaqs : (posts[index].faqs || []),
+        image: image || posts[index].image || '/og-logo.jpg',
+        videoUrl: videoUrl !== undefined ? videoUrl : (posts[index].videoUrl || ''),
+        date: date || posts[index].date || todayIso,
+        updatedAt: updatedAt || todayIso,
+        content: content !== undefined ? content : posts[index].content
       };
     } else {
-      // Thêm bài viết mới
       const newPost = {
         slug,
         title,
-        category: category || 'Kinh Nghiệm Vận Tải & Đầu Tư',
-        date: currentDate,
+        category: category || 'Kinh Nghiệm & Tư Vấn',
+        date: date || todayIso,
+        updatedAt: updatedAt || todayIso,
         author: author || 'Đoan Đoan Ford Long An',
         views: '1 lượt xem',
+        excerpt: excerpt || '',
         summary: summary || '',
-        image: image || '/Logo.png',
+        faqs: cleanFaqs,
+        image: image || '/og-logo.jpg',
+        videoUrl: videoUrl || '',
         content: content || ''
       };
       posts.unshift(newPost);
@@ -53,11 +79,10 @@ export async function POST({ request }) {
 
     fs.writeFileSync(postsFilePath, JSON.stringify(posts, null, 2), 'utf-8');
 
-    return new Response(JSON.stringify({ success: true, message: 'Đã lưu bài viết thành công!' }), {
+    return new Response(JSON.stringify({ success: true, message: 'Đã lưu bài viết chuẩn SEO & AI Overviews thành công!' }), {
       status: 200,
       headers: { 'Content-Type': 'application/json' }
     });
-
   } catch (error) {
     return new Response(JSON.stringify({ success: false, message: error.message }), {
       status: 500,
