@@ -55,7 +55,7 @@ function formatArticleContent(rawHtml: string, fallbackTitle: string) {
   return html.replace(/__FIGURE_PLACEHOLDER_(\d+)__/g, (_, idx) => existingFigures[Number(idx)] || '');
 }
 
-const cleanContent = formatArticleContent(post.content || '', post.title || 'Đoan Đoan Ford Long An');')}" loading="lazy"$1>`);
+const cleanContent = formatArticleContent(post.content || '', post.title || 'Đoan Đoan Ford Long An');
 
 const related = posts.filter((p: any) => p.slug !== slug).slice(0, 3);
 const faqs = Array.isArray(post.faqs) ? post.faqs.filter((f: any) => f?.q && f?.a) : [];
