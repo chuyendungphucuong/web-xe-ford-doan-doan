@@ -11,15 +11,55 @@ const categories = [
   "Tin Thị Trường"
 ];
 
-const sortedPosts = [...posts].sort((a: any, b: any) =>
-  String(b.date || "").localeCompare(String(a.date || ""))
+const visiblePosts = Array.isArray(posts) ? posts.filter((p: any) => !p?.isHidden) : [];
+const sortedPosts = [...visiblePosts].sort((a: any, b: any) =>
+  String(b.updatedAt || b.date || "").localeCompare(String(a.updatedAt || a.date || ""))
 );
+
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": `Tin Tức & Đánh Giá Xe Ford | ${siteConfig.shortName}`,
+  "url": `${siteConfig.domain}/tin-tuc`,
+  "description": "Cập nhật bảng giá xe Ford mới nhất tại Long An, so sánh các phiên bản, kinh nghiệm mua xe trả góp và tin thị trường ô tô.",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": sortedPosts.map((post: any, idx: number) => ({
+      "@type": "ListItem",
+      "position": idx + 1,
+      "url": `${siteConfig.domain}/tin-tuc/${post.slug}`,
+      "name": post.title
+    }))
+  }
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Trang chủ",
+      "item": `${siteConfig.domain}/`
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tin tức & Đánh giá",
+      "item": `${siteConfig.domain}/tin-tuc`
+    }
+  ]
+};
 ---
 
 <BaseLayout
-  title={`Tin Tức & Kiến Thức Xe Ford | ${siteConfig.shortName}`}
+  title={`Tin Tức & Đánh Giá Xe Ford | ${siteConfig.shortName}`}
   description="Cập nhật bảng giá xe Ford mới nhất tại Long An, bài viết đánh giá so sánh các phiên bản, kinh nghiệm mua xe trả góp và tin tức thị trường ô tô."
 >
+  <script type="application/ld+json" set:html={JSON.stringify(collectionSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
   <section class="bg-gradient-to-r from-[#00095B] via-[#001489] to-[#002855] text-white py-12 sm:py-16">
     <div class="container mx-auto max-w-[1200px] px-4 text-center space-y-3">
       <span class="inline-block bg-white/15 text-sky-200 text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full">
@@ -35,7 +75,6 @@ const sortedPosts = [...posts].sort((a: any, b: any) =>
   </section>
 
   <section class="container mx-auto max-w-[1320px] px-4 py-10 sm:py-14">
-    <!-- Thanh nút lọc danh mục -->
     <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10" id="newsCatTabs">
       {categories.map((cat, idx) => (
         <button
@@ -52,7 +91,6 @@ const sortedPosts = [...posts].sort((a: any, b: any) =>
       ))}
     </div>
 
-    <!-- Danh sách bài viết -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="newsGrid">
       {sortedPosts.map((post: any) => (
         <article
@@ -74,7 +112,7 @@ const sortedPosts = [...posts].sort((a: any, b: any) =>
           <div class="p-6 flex flex-col flex-1 justify-between space-y-4">
             <div class="space-y-2.5">
               <div class="text-xs text-slate-400 font-medium flex items-center gap-2">
-                <span>📅 {post.date}</span>
+                <span>📅 {post.updatedAt || post.date}</span>
                 <span>•</span>
                 <span>✍️ {post.author || siteConfig.shortName}</span>
               </div>
